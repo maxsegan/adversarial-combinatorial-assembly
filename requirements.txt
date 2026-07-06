@@ -1,0 +1,10 @@
+torch>=2.0
+numpy>=1.24
+matplotlib>=3.7
+psycopg2-binary>=2.9
+onnx>=1.15
+onnxruntime>=1.17
+
+# Optional
+wandb
+filelock

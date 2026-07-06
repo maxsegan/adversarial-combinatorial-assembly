@@ -1,0 +1,14 @@
+{
+  "model": "bccql_b0.1",
+  "drafts": 200,
+  "rich_metrics": {
+    "healer_rate": 100.0,
+    "degen_rate": 0.5,
+    "counter": -0.05,
+    "synergy": -0.01,
+    "distinct_heroes": 48,
+    "entropy": 4.39,
+    "top10_concentration": 71.4,
+    "gd_similarity": 71.3
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "no_aug",
+  "model": "wp_enriched_512.pt",
+  "accuracy": 58.04494619369507,
+  "sanity_passed_28": 25,
+  "sanity_total": 28,
+  "degen_scores": {
+    "5 tanks": 0.15479138493537903,
+    "5 healers": 0.15565140545368195,
+    "5 ranged assassins": 0.31160563230514526,
+    "5 melee assassins": 0.3287927508354187,
+    "3T 2H no damage": 0.2584855258464813,
+    "No healer high WR": 0.40044212341308594
+  },
+  "healer_rate": 82.16,
+  "ranged_rate": 91.96000000000001,
+  "degen_rate": 22.020000000000003,
+  "healer_std": 0.9911609354691066,
+  "degen_std": 1.15134703716994,
+  "seed_results": [
+    {
+      "healer": 83.3,
+      "ranged": 91.9,
+      "degen": 20.8,
+      "seed": 0
+    },
+    {
+      "healer": 82.89999999999999,
+      "ranged": 91.9,
+      "degen": 21.7,
+      "seed": 1
+    },
+    {
+      "healer": 82.6,
+      "ranged": 90.9,
+      "degen": 21.5,
+      "seed": 2
+    },
+    {
+      "healer": 81.3,
+      "ranged": 91.7,
+      "degen": 21.9,
+      "seed": 3
+    },
+    {
+      "healer": 80.7,
+      "ranged": 93.4,
+      "degen": 24.2,
+      "seed": 4
+    }
+  ],
+  "total_drafts": 5000
+}

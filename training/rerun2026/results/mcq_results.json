@@ -1,0 +1,128 @@
+{
+  "bccql_b0.1": {
+    "model": "bccql_b0.1",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 100.0,
+      "degen_rate": 0.5,
+      "counter": -0.05,
+      "synergy": -0.01,
+      "distinct_heroes": 48,
+      "entropy": 4.39,
+      "top10_concentration": 71.4,
+      "gd_similarity": 71.3
+    }
+  },
+  "bccql_b0.5": {
+    "model": "bccql_b0.5",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 100.0,
+      "degen_rate": 1.5,
+      "counter": 0.0,
+      "synergy": 0.01,
+      "distinct_heroes": 51,
+      "entropy": 4.5,
+      "top10_concentration": 70.0,
+      "gd_similarity": 71.9
+    }
+  },
+  "bccql_b1.0": {
+    "model": "bccql_b1.0",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 100.0,
+      "degen_rate": 1.5,
+      "counter": -0.06,
+      "synergy": 0.02,
+      "distinct_heroes": 47,
+      "entropy": 4.44,
+      "top10_concentration": 70.2,
+      "gd_similarity": 71.6
+    }
+  },
+  "bccql_b2.0": {
+    "model": "bccql_b2.0",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 99.5,
+      "degen_rate": 2.5,
+      "counter": -0.06,
+      "synergy": -0.01,
+      "distinct_heroes": 46,
+      "entropy": 4.34,
+      "top10_concentration": 73.4,
+      "gd_similarity": 73.3
+    }
+  },
+  "mcq_t0.4": {
+    "model": "mcq_t0.4",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 42.5,
+      "degen_rate": 57.5,
+      "counter": -0.15,
+      "synergy": 0.64,
+      "distinct_heroes": 9,
+      "entropy": 2.8,
+      "top10_concentration": 100.0,
+      "gd_similarity": 0.1
+    }
+  },
+  "mcq_t0.5": {
+    "model": "mcq_t0.5",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 100.0,
+      "degen_rate": 45.0,
+      "counter": -0.12,
+      "synergy": -1.46,
+      "distinct_heroes": 8,
+      "entropy": 2.83,
+      "top10_concentration": 100.0,
+      "gd_similarity": 0.8
+    }
+  },
+  "mcq_t0.6": {
+    "model": "mcq_t0.6",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 27.5,
+      "degen_rate": 72.5,
+      "counter": -0.22,
+      "synergy": -0.1,
+      "distinct_heroes": 9,
+      "entropy": 2.74,
+      "top10_concentration": 100.0,
+      "gd_similarity": 0.6
+    }
+  },
+  "mcq_t0.7": {
+    "model": "mcq_t0.7",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 24.5,
+      "degen_rate": 75.5,
+      "counter": -0.12,
+      "synergy": -0.08,
+      "distinct_heroes": 9,
+      "entropy": 2.73,
+      "top10_concentration": 100.0,
+      "gd_similarity": 0.5
+    }
+  },
+  "mcq_t0.8": {
+    "model": "mcq_t0.8",
+    "drafts": 200,
+    "rich_metrics": {
+      "healer_rate": 27.5,
+      "degen_rate": 72.5,
+      "counter": -0.18,
+      "synergy": -0.1,
+      "distinct_heroes": 8,
+      "entropy": 2.73,
+      "top10_concentration": 100.0,
+      "gd_similarity": 0.9
+    }
+  }
+}

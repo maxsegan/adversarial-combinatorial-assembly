@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# Compiled extensions
+*.so
+*.o
+
+# Secrets / environment
+.env
+.env.*
+
+# Experiment tracking
+wandb/
+
+# Large data / derived artifacts
+feature_cache/
+snapshots/
+mcts_runs/
+logs/
+*.pt
+*.pth
+*.npz
+*.ckpt
+.replay_cache*
+frozen_stats_*.json
+replay_snapshot_*.json

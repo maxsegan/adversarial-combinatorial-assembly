@@ -1,0 +1,47 @@
+{
+  "real_draftstate_accuracy_test": 0.9250386398763524,
+  "n_test_states": 5176,
+  "real_draftstate_accuracy_train": 0.9916084485813798,
+  "n_train_states": 98194,
+  "random_valid_endpoint_accuracy": 0.9975,
+  "n_random_endpoints": 10000,
+  "topn_containment": {
+    "pick": {
+      "top1": 0.14127423822714683,
+      "top3": 0.35678670360110804,
+      "top5": 0.5119113573407202,
+      "top10": 0.7509695290858726,
+      "n_transitions": 3610
+    },
+    "ban": {
+      "top1": 0.15274151436031333,
+      "top3": 0.36096605744125326,
+      "top5": 0.4849869451697128,
+      "top10": 0.6899477806788512,
+      "n_transitions": 1532
+    },
+    "all": {
+      "top1": 0.14469078179696615,
+      "top3": 0.35803189420458964,
+      "top5": 0.5038895371450798,
+      "top10": 0.7327887981330222,
+      "n_transitions": 5142
+    },
+    "skipped_corrupted_transitions": 34
+  },
+  "paper_table2_hots_nn": {
+    "pro_drafts": 0.843,
+    "random_drafts": 0.999994,
+    "top10": 0.624,
+    "top5": 0.435,
+    "top3": 0.304,
+    "top1": 0.131
+  },
+  "notes": {
+    "checkpoint": "paper/GAN_heroes/GAN (162-dim = 81-hero vocabulary; predates the shipped 164-dim GAN_model.py)",
+    "split": "his deterministic every-20th-game holdout, reproduced",
+    "dead_weights": "dw4/db4 present in checkpoint but unused in forward pass",
+    "label_convention": "sigmoid(out) = P(generated); real trained toward 0.05"
+  },
+  "wall_seconds": 9.6
+}

@@ -1,0 +1,108 @@
+{
+  "protocol": "equal SAMPLE budget: 3 epochs x 1,600,000 positives + as many fresh negatives per arm on a 100,000-replay slice of the snapshot train cache; full 2% held-out test set; dropout 0.4 (= his keep_prob 0.6) everywhere; L1 on weight matrices only (his code also regularized biases and the dead dw4)",
+  "arms": [
+    {
+      "name": "a_his_code_settings",
+      "batch": 100,
+      "lr": 0.0005,
+      "l1": 1e-05,
+      "final_acc": 0.5854752659797668,
+      "final_acc_real": 0.5308641791343689,
+      "final_acc_gen": 0.6400863528251648,
+      "frac_weights_below_1e-4": 0.8722602128982544,
+      "history": [
+        {
+          "epoch": 0,
+          "acc": 0.5551609769463539,
+          "real": 0.9486970901489258,
+          "gen": 0.16162486374378204,
+          "cum_seconds": 32.1
+        },
+        {
+          "epoch": 1,
+          "acc": 0.5711546540260315,
+          "real": 0.5958450436592102,
+          "gen": 0.5464642643928528,
+          "cum_seconds": 63.0
+        },
+        {
+          "epoch": 2,
+          "acc": 0.5854752659797668,
+          "real": 0.5308641791343689,
+          "gen": 0.6400863528251648,
+          "cum_seconds": 94.0
+        }
+      ],
+      "wall_seconds": 94.0
+    },
+    {
+      "name": "b_paper_l1_our_batch",
+      "batch": 8192,
+      "lr": 0.0001,
+      "l1": 1e-05,
+      "final_acc": 0.5187070369720459,
+      "final_acc_real": 0.5343061685562134,
+      "final_acc_gen": 0.5031079053878784,
+      "frac_weights_below_1e-4": 0.7818777561187744,
+      "history": [
+        {
+          "epoch": 0,
+          "acc": 0.5105758756399155,
+          "real": 0.35112908482551575,
+          "gen": 0.6700226664543152,
+          "cum_seconds": 1.0
+        },
+        {
+          "epoch": 1,
+          "acc": 0.5191065073013306,
+          "real": 0.5419597029685974,
+          "gen": 0.4962533116340637,
+          "cum_seconds": 2.0
+        },
+        {
+          "epoch": 2,
+          "acc": 0.5187070369720459,
+          "real": 0.5343061685562134,
+          "gen": 0.5031079053878784,
+          "cum_seconds": 3.0
+        }
+      ],
+      "wall_seconds": 3.0
+    },
+    {
+      "name": "c_no_l1_our_batch",
+      "batch": 8192,
+      "lr": 0.0001,
+      "l1": 0.0,
+      "final_acc": 0.5409282445907593,
+      "final_acc_real": 0.5535415410995483,
+      "final_acc_gen": 0.5283149480819702,
+      "frac_weights_below_1e-4": 0.0026311136316508055,
+      "history": [
+        {
+          "epoch": 0,
+          "acc": 0.5100709199905396,
+          "real": 0.32367753982543945,
+          "gen": 0.6964643001556396,
+          "cum_seconds": 1.0
+        },
+        {
+          "epoch": 1,
+          "acc": 0.5255440473556519,
+          "real": 0.5319893956184387,
+          "gen": 0.519098699092865,
+          "cum_seconds": 2.0
+        },
+        {
+          "epoch": 2,
+          "acc": 0.5409282445907593,
+          "real": 0.5535415410995483,
+          "gen": 0.5283149480819702,
+          "cum_seconds": 3.0
+        }
+      ],
+      "wall_seconds": 3.0
+    }
+  ],
+  "wall_seconds": 101.1
+}

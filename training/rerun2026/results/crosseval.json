@@ -1,0 +1,2060 @@
+{
+  "n_drafts_per_strategy": 480,
+  "matrix": {
+    "naive": {
+      "by_naive": 0.6537976680944363,
+      "by_herostrength": 0.640999757265672,
+      "by_enriched": 0.6292461566316585
+    },
+    "herostrength": {
+      "by_naive": 0.6265483757480979,
+      "by_herostrength": 0.6677954698679969,
+      "by_enriched": 0.6179542567115277
+    },
+    "enriched": {
+      "by_naive": 0.6139695053299268,
+      "by_herostrength": 0.6104980264479916,
+      "by_enriched": 0.6718145207191507
+    }
+  },
+  "composition": {
+    "naive": {
+      "n": 480,
+      "healer": 60.416666666666664,
+      "frontline": 92.5,
+      "ranged": 74.79166666666667,
+      "degen": 64.16666666666667
+    },
+    "herostrength": {
+      "n": 480,
+      "healer": 68.54166666666667,
+      "frontline": 92.91666666666667,
+      "ranged": 78.125,
+      "degen": 53.95833333333333
+    },
+    "enriched": {
+      "n": 480,
+      "healer": 76.25,
+      "frontline": 94.375,
+      "ranged": 79.58333333333333,
+      "degen": 49.583333333333336
+    }
+  },
+  "healer_naive_vs_enriched": {
+    "diff_pp": 15.833333333333332,
+    "ci95": [
+      10.033897796464569,
+      21.632768870202096
+    ],
+    "chi2": 27.804878048780488,
+    "p_value": 1.341873518874805e-07
+  },
+  "divergence": {
+    "bans": {
+      "naive_vs_enriched": 0.14285714285714285,
+      "herostr_vs_enriched": 0.20238095238095238
+    },
+    "early_picks": {
+      "naive_vs_enriched": 0.10952380952380952,
+      "herostr_vs_enriched": 0.11904761904761904
+    },
+    "late_picks": {
+      "naive_vs_enriched": 0.05238095238095238,
+      "herostr_vs_enriched": 0.08095238095238096
+    }
+  },
+  "top50_gap_reasons": {
+    "no_healer": 32,
+    "no_frontline": 4,
+    "role_stacking": 8,
+    "high_wr_bad_comp": 43
+  },
+  "top50_cases": [
+    {
+      "wp_model": "naive",
+      "game_map": "Warhead Junction",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Anub'arak",
+        "Li Li",
+        "Tyrande",
+        "Whitemane",
+        "Zeratul"
+      ],
+      "opp_picks": [
+        "Brightwing",
+        "Gul'dan",
+        "Jaina",
+        "Orphea",
+        "Valla"
+      ],
+      "our_bans": [
+        "Nazeebo",
+        "Rehgar",
+        "Medivh"
+      ],
+      "wp_by_naive": 0.6199934482574463,
+      "wp_by_herostrength": 0.4317418336868286,
+      "wp_by_enriched": 0.3805287480354309,
+      "comp_roles": {
+        "tank": 1,
+        "healer": 3,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Blackheart's Bay",
+      "skill_tier": "mid",
+      "our_team": 0,
+      "our_picks": [
+        "Deathwing",
+        "Hogger",
+        "Samuro",
+        "Valla",
+        "Zarya"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Jaina",
+        "Ragnaros",
+        "Stitches",
+        "The Lost Vikings"
+      ],
+      "our_bans": [
+        "L\u00facio",
+        "Uther",
+        "Malfurion"
+      ],
+      "wp_by_naive": 0.7346352934837341,
+      "wp_by_herostrength": 0.6322804689407349,
+      "wp_by_enriched": 0.5163657665252686,
+      "comp_roles": {
+        "bruiser": 2,
+        "melee_assassin": 1,
+        "ranged_aa": 1,
+        "support_utility": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Dragon Shire",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "Jaina",
+        "Kerrigan",
+        "Probius",
+        "Rexxar",
+        "Stitches"
+      ],
+      "opp_picks": [
+        "Anub'arak",
+        "Brightwing",
+        "Kharazim",
+        "Whitemane",
+        "Zul'jin"
+      ],
+      "our_bans": [
+        "Gul'dan",
+        "L\u00facio",
+        "Li-Ming"
+      ],
+      "wp_by_naive": 0.8076305836439133,
+      "wp_by_herostrength": 0.8194086402654648,
+      "wp_by_enriched": 0.6102839708328247,
+      "comp_roles": {
+        "ranged_mage": 2,
+        "melee_assassin": 1,
+        "bruiser": 1,
+        "tank": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Blackheart's Bay",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "Garrosh",
+        "Gazlowe",
+        "Probius",
+        "Rexxar",
+        "Sgt. Hammer"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Auriel",
+        "Diablo",
+        "Jaina",
+        "Sylvanas"
+      ],
+      "our_bans": [
+        "Alarak",
+        "Uther",
+        "Tassadar"
+      ],
+      "wp_by_naive": 0.7895926088094711,
+      "wp_by_herostrength": 0.6751150786876678,
+      "wp_by_enriched": 0.600204348564148,
+      "comp_roles": {
+        "tank": 1,
+        "bruiser": 2,
+        "ranged_mage": 1,
+        "ranged_aa": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Dragon Shire",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Alarak",
+        "Gazlowe",
+        "Kerrigan",
+        "Rexxar",
+        "The Lost Vikings"
+      ],
+      "opp_picks": [
+        "Artanis",
+        "Brightwing",
+        "Li Li",
+        "Ragnaros",
+        "Valla"
+      ],
+      "our_bans": [
+        "Deckard",
+        "Deathwing",
+        "Gall"
+      ],
+      "wp_by_naive": 0.7324948906898499,
+      "wp_by_herostrength": 0.6288615465164185,
+      "wp_by_enriched": 0.5520612001419067,
+      "comp_roles": {
+        "melee_assassin": 2,
+        "bruiser": 2,
+        "pusher": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Towers of Doom",
+      "skill_tier": "mid",
+      "our_team": 0,
+      "our_picks": [
+        "Azmodan",
+        "D.Va",
+        "Raynor",
+        "Rexxar",
+        "Valeera"
+      ],
+      "opp_picks": [
+        "Anub'arak",
+        "Falstad",
+        "Rehgar",
+        "Zeratul",
+        "Zul'jin"
+      ],
+      "our_bans": [
+        "Li-Ming",
+        "Gul'dan",
+        "Lunara"
+      ],
+      "wp_by_naive": 0.5226549506187439,
+      "wp_by_herostrength": 0.47123846411705017,
+      "wp_by_enriched": 0.34292078018188477,
+      "comp_roles": {
+        "pusher": 1,
+        "bruiser": 2,
+        "ranged_aa": 1,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Braxis Holdout",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "Alexstrasza",
+        "Blaze",
+        "Probius",
+        "Rexxar",
+        "Sgt. Hammer"
+      ],
+      "opp_picks": [
+        "Muradin",
+        "Sonya",
+        "Sylvanas",
+        "Tyrande",
+        "Zarya"
+      ],
+      "our_bans": [
+        "Lunara",
+        "Xul",
+        "Li Li"
+      ],
+      "wp_by_naive": 0.6946866512298584,
+      "wp_by_herostrength": 0.5585102438926697,
+      "wp_by_enriched": 0.518269956111908,
+      "comp_roles": {
+        "healer": 1,
+        "tank": 1,
+        "ranged_mage": 1,
+        "bruiser": 1,
+        "ranged_aa": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 5,
+      "comp_is_absurd": false
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Dragon Shire",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Azmodan",
+        "Murky",
+        "Rexxar",
+        "The Lost Vikings",
+        "Tyrande"
+      ],
+      "opp_picks": [
+        "Garrosh",
+        "Hogger",
+        "Kael'thas",
+        "Malfurion",
+        "Valla"
+      ],
+      "our_bans": [
+        "Zeratul",
+        "Imperius",
+        "L\u00facio"
+      ],
+      "wp_by_naive": 0.6677099764347076,
+      "wp_by_herostrength": 0.6201279759407043,
+      "wp_by_enriched": 0.497562050819397,
+      "comp_roles": {
+        "pusher": 3,
+        "bruiser": 1,
+        "healer": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Sky Temple",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "Deathwing",
+        "Leoric",
+        "Samuro",
+        "Tyrande",
+        "Zeratul"
+      ],
+      "opp_picks": [
+        "Johanna",
+        "Qhira",
+        "Sgt. Hammer",
+        "Stitches",
+        "Uther"
+      ],
+      "our_bans": [
+        "Cassia",
+        "Kerrigan",
+        "Thrall"
+      ],
+      "wp_by_naive": 0.7236051559448242,
+      "wp_by_herostrength": 0.6405944526195526,
+      "wp_by_enriched": 0.5589057803153992,
+      "comp_roles": {
+        "bruiser": 2,
+        "melee_assassin": 2,
+        "healer": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Infernal Shrines",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "D.Va",
+        "Jaina",
+        "Nova",
+        "Rexxar",
+        "The Lost Vikings"
+      ],
+      "opp_picks": [
+        "Arthas",
+        "Gul'dan",
+        "Raynor",
+        "Thrall",
+        "Tyrande"
+      ],
+      "our_bans": [
+        "Kel'Thuzad",
+        "Mephisto",
+        "Zul'jin"
+      ],
+      "wp_by_naive": 0.584017425775528,
+      "wp_by_herostrength": 0.4830789566040039,
+      "wp_by_enriched": 0.42066264152526855,
+      "comp_roles": {
+        "bruiser": 2,
+        "ranged_mage": 2,
+        "pusher": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Warhead Junction",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Anub'arak",
+        "D.Va",
+        "Gazlowe",
+        "Mal'Ganis",
+        "Valeera"
+      ],
+      "opp_picks": [
+        "Ana",
+        "Artanis",
+        "Kharazim",
+        "Nazeebo",
+        "Stitches"
+      ],
+      "our_bans": [
+        "Kael'thas",
+        "Chromie",
+        "Mephisto"
+      ],
+      "wp_by_naive": 0.6588777303695679,
+      "wp_by_herostrength": 0.6740820407867432,
+      "wp_by_enriched": 0.4955484867095947,
+      "comp_roles": {
+        "tank": 2,
+        "bruiser": 2,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Warhead Junction",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Azmodan",
+        "Gall",
+        "Samuro",
+        "Sgt. Hammer",
+        "Yrel"
+      ],
+      "opp_picks": [
+        "Cho",
+        "Falstad",
+        "Genji",
+        "Tychus",
+        "Tyrande"
+      ],
+      "our_bans": [
+        "Malthael",
+        "Raynor",
+        "Gul'dan"
+      ],
+      "wp_by_naive": 0.6565259397029877,
+      "wp_by_herostrength": 0.6003100872039795,
+      "wp_by_enriched": 0.49520862102508545,
+      "comp_roles": {
+        "pusher": 1,
+        "ranged_mage": 1,
+        "melee_assassin": 1,
+        "ranged_aa": 1,
+        "bruiser": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 5,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Garden of Terror",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "Deathwing",
+        "Leoric",
+        "Samuro",
+        "Sgt. Hammer",
+        "Tassadar"
+      ],
+      "opp_picks": [
+        "Anub'arak",
+        "Deckard",
+        "Li-Ming",
+        "Varian",
+        "Whitemane"
+      ],
+      "our_bans": [
+        "Lt. Morales",
+        "Malthael",
+        "Tychus"
+      ],
+      "wp_by_naive": 0.7812893688678741,
+      "wp_by_herostrength": 0.8017902225255966,
+      "wp_by_enriched": 0.6234829723834991,
+      "comp_roles": {
+        "bruiser": 2,
+        "melee_assassin": 1,
+        "ranged_aa": 1,
+        "ranged_mage": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Blackheart's Bay",
+      "skill_tier": "low",
+      "our_team": 1,
+      "our_picks": [
+        "Artanis",
+        "Deathwing",
+        "Deckard",
+        "The Butcher",
+        "Tyrael"
+      ],
+      "opp_picks": [
+        "E.T.C.",
+        "Fenix",
+        "Gul'dan",
+        "Illidan",
+        "Li Li"
+      ],
+      "our_bans": [
+        "Tyrande",
+        "Stitches",
+        "Garrosh"
+      ],
+      "wp_by_naive": 0.6437733769416809,
+      "wp_by_herostrength": 0.6021374762058258,
+      "wp_by_enriched": 0.4866023659706116,
+      "comp_roles": {
+        "bruiser": 2,
+        "healer": 1,
+        "melee_assassin": 1,
+        "tank": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Blackheart's Bay",
+      "skill_tier": "high",
+      "our_team": 0,
+      "our_picks": [
+        "Illidan",
+        "Kerrigan",
+        "Nazeebo",
+        "Orphea",
+        "Samuro"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Diablo",
+        "Tassadar",
+        "Thrall",
+        "Tyrael"
+      ],
+      "our_bans": [
+        "Anub'arak",
+        "Whitemane",
+        "Chen"
+      ],
+      "wp_by_naive": 0.700614869594574,
+      "wp_by_herostrength": 0.5631389617919922,
+      "wp_by_enriched": 0.5437500476837158,
+      "comp_roles": {
+        "melee_assassin": 3,
+        "pusher": 1,
+        "ranged_mage": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": false,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Infernal Shrines",
+      "skill_tier": "low",
+      "our_team": 1,
+      "our_picks": [
+        "Deathwing",
+        "Murky",
+        "Nazeebo",
+        "Raynor",
+        "Zeratul"
+      ],
+      "opp_picks": [
+        "Azmodan",
+        "D.Va",
+        "Li Li",
+        "Mei",
+        "Mephisto"
+      ],
+      "our_bans": [
+        "Deckard",
+        "Xul",
+        "Imperius"
+      ],
+      "wp_by_naive": 0.6338870525360107,
+      "wp_by_herostrength": 0.604132890701294,
+      "wp_by_enriched": 0.4783824682235718,
+      "comp_roles": {
+        "bruiser": 1,
+        "pusher": 2,
+        "ranged_aa": 1,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Blackheart's Bay",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Alexstrasza",
+        "Gazlowe",
+        "Hogger",
+        "Samuro",
+        "The Lost Vikings"
+      ],
+      "opp_picks": [
+        "Azmodan",
+        "Falstad",
+        "Johanna",
+        "Lt. Morales",
+        "Qhira"
+      ],
+      "our_bans": [
+        "Gul'dan",
+        "Arthas",
+        "Alarak"
+      ],
+      "wp_by_naive": 0.6722937822341919,
+      "wp_by_herostrength": 0.6077061295509338,
+      "wp_by_enriched": 0.5185578167438507,
+      "comp_roles": {
+        "healer": 1,
+        "bruiser": 2,
+        "melee_assassin": 1,
+        "pusher": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Warhead Junction",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "Hogger",
+        "Imperius",
+        "Kerrigan",
+        "Samuro",
+        "Sgt. Hammer"
+      ],
+      "opp_picks": [
+        "Auriel",
+        "Johanna",
+        "Leoric",
+        "Rehgar",
+        "Tychus"
+      ],
+      "our_bans": [
+        "Zagara",
+        "Cho",
+        "Whitemane"
+      ],
+      "wp_by_naive": 0.6424941122531891,
+      "wp_by_herostrength": 0.5906113982200623,
+      "wp_by_enriched": 0.49004262685775757,
+      "comp_roles": {
+        "bruiser": 2,
+        "melee_assassin": 2,
+        "ranged_aa": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Volskaya Foundry",
+      "skill_tier": "mid",
+      "our_team": 0,
+      "our_picks": [
+        "Azmodan",
+        "Johanna",
+        "Samuro",
+        "Tassadar",
+        "Tyrael"
+      ],
+      "opp_picks": [
+        "Diablo",
+        "Kharazim",
+        "Nazeebo",
+        "The Lost Vikings",
+        "Varian"
+      ],
+      "our_bans": [
+        "Alexstrasza",
+        "Nova",
+        "Zeratul"
+      ],
+      "wp_by_naive": 0.6782932877540588,
+      "wp_by_herostrength": 0.5871895551681519,
+      "wp_by_enriched": 0.5265544652938843,
+      "comp_roles": {
+        "pusher": 1,
+        "tank": 2,
+        "melee_assassin": 1,
+        "ranged_mage": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Volskaya Foundry",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "D.Va",
+        "Gazlowe",
+        "Junkrat",
+        "Maiev",
+        "Rehgar"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Diablo",
+        "Johanna",
+        "Li-Ming",
+        "Valla"
+      ],
+      "our_bans": [
+        "Sonya",
+        "Malfurion",
+        "Kel'Thuzad"
+      ],
+      "wp_by_naive": 0.7058024406433105,
+      "wp_by_herostrength": 0.6693961024284363,
+      "wp_by_enriched": 0.5547758340835571,
+      "comp_roles": {
+        "bruiser": 2,
+        "ranged_mage": 1,
+        "melee_assassin": 1,
+        "healer": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": false
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Volskaya Foundry",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "D.Va",
+        "Gazlowe",
+        "Mal'Ganis",
+        "Probius",
+        "Valla"
+      ],
+      "opp_picks": [
+        "Azmodan",
+        "Blaze",
+        "Nazeebo",
+        "Whitemane",
+        "Xul"
+      ],
+      "our_bans": [
+        "Zeratul",
+        "Medivh",
+        "Nova"
+      ],
+      "wp_by_naive": 0.6028195023536682,
+      "wp_by_herostrength": 0.5942357778549194,
+      "wp_by_enriched": 0.46310457587242126,
+      "comp_roles": {
+        "bruiser": 2,
+        "tank": 1,
+        "ranged_mage": 1,
+        "ranged_aa": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Braxis Holdout",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Lunara",
+        "Mei",
+        "Murky",
+        "Samuro",
+        "Tyrael"
+      ],
+      "opp_picks": [
+        "Artanis",
+        "Hanzo",
+        "Li Li",
+        "Nazeebo",
+        "The Butcher"
+      ],
+      "our_bans": [
+        "Gul'dan",
+        "Kael'thas",
+        "Junkrat"
+      ],
+      "wp_by_naive": 0.5543164312839508,
+      "wp_by_herostrength": 0.5819070935249329,
+      "wp_by_enriched": 0.4162469506263733,
+      "comp_roles": {
+        "ranged_aa": 1,
+        "tank": 2,
+        "pusher": 1,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Blackheart's Bay",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Azmodan",
+        "Hogger",
+        "Mei",
+        "Samuro",
+        "Uther"
+      ],
+      "opp_picks": [
+        "Arthas",
+        "Qhira",
+        "The Lost Vikings",
+        "Valla",
+        "Yrel"
+      ],
+      "our_bans": [
+        "Garrosh",
+        "Anub'arak",
+        "Li Li"
+      ],
+      "wp_by_naive": 0.6581307053565979,
+      "wp_by_herostrength": 0.5610498487949371,
+      "wp_by_enriched": 0.5214126706123352,
+      "comp_roles": {
+        "pusher": 1,
+        "bruiser": 1,
+        "tank": 1,
+        "melee_assassin": 1,
+        "healer": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 5,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Alterac Pass",
+      "skill_tier": "high",
+      "our_team": 0,
+      "our_picks": [
+        "Deathwing",
+        "Hogger",
+        "Lt. Morales",
+        "Tracer",
+        "Zarya"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Cho",
+        "Dehaka",
+        "Gall",
+        "Gul'dan"
+      ],
+      "our_bans": [
+        "Mei",
+        "Tyrael",
+        "Anub'arak"
+      ],
+      "wp_by_naive": 0.676876425743103,
+      "wp_by_herostrength": 0.6668809652328491,
+      "wp_by_enriched": 0.5404765009880066,
+      "comp_roles": {
+        "bruiser": 2,
+        "healer": 1,
+        "ranged_aa": 1,
+        "support_utility": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": false
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Dragon Shire",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Chromie",
+        "Jaina",
+        "Johanna",
+        "Kerrigan",
+        "Tyrael"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Diablo",
+        "Illidan",
+        "Raynor",
+        "Rehgar"
+      ],
+      "our_bans": [
+        "Garrosh",
+        "Uther",
+        "Artanis"
+      ],
+      "wp_by_naive": 0.5712194442749023,
+      "wp_by_herostrength": 0.5569406747817993,
+      "wp_by_enriched": 0.43487057089805603,
+      "comp_roles": {
+        "ranged_mage": 2,
+        "tank": 2,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Garden of Terror",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Deathwing",
+        "Kel'Thuzad",
+        "Leoric",
+        "Sylvanas",
+        "Varian"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Diablo",
+        "Johanna",
+        "Li-Ming",
+        "Valla"
+      ],
+      "our_bans": [
+        "Tychus",
+        "Gall",
+        "Fenix"
+      ],
+      "wp_by_naive": 0.6896690130233765,
+      "wp_by_herostrength": 0.6386319398880005,
+      "wp_by_enriched": 0.5544204711914062,
+      "comp_roles": {
+        "bruiser": 2,
+        "ranged_mage": 1,
+        "ranged_aa": 1,
+        "varian": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Battlefield of Eternity",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Maiev",
+        "Nazeebo",
+        "Samuro",
+        "Valeera",
+        "Xul"
+      ],
+      "opp_picks": [
+        "E.T.C.",
+        "The Butcher",
+        "Tyrande",
+        "Valla",
+        "Zul'jin"
+      ],
+      "our_bans": [
+        "Rehgar",
+        "Murky",
+        "Whitemane"
+      ],
+      "wp_by_naive": 0.5450617074966431,
+      "wp_by_herostrength": 0.48642638325691223,
+      "wp_by_enriched": 0.41183704137802124,
+      "comp_roles": {
+        "melee_assassin": 3,
+        "pusher": 1,
+        "bruiser": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Cursed Hollow",
+      "skill_tier": "low",
+      "our_team": 1,
+      "our_picks": [
+        "Artanis",
+        "Deathwing",
+        "Mal'Ganis",
+        "Ragnaros",
+        "The Butcher"
+      ],
+      "opp_picks": [
+        "E.T.C.",
+        "Hanzo",
+        "Jaina",
+        "Li Li",
+        "Nazeebo"
+      ],
+      "our_bans": [
+        "Auriel",
+        "Junkrat",
+        "Brightwing"
+      ],
+      "wp_by_naive": 0.7132449746131897,
+      "wp_by_herostrength": 0.7008397877216339,
+      "wp_by_enriched": 0.5816125869750977,
+      "comp_roles": {
+        "bruiser": 3,
+        "tank": 1,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Tomb of the Spider Queen",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Alexstrasza",
+        "Anduin",
+        "Johanna",
+        "Kerrigan",
+        "Maiev"
+      ],
+      "opp_picks": [
+        "Chromie",
+        "Malfurion",
+        "Medivh",
+        "Stitches",
+        "Sylvanas"
+      ],
+      "our_bans": [
+        "Zarya",
+        "Hogger",
+        "Genji"
+      ],
+      "wp_by_naive": 0.7252061069011688,
+      "wp_by_herostrength": 0.7125219106674194,
+      "wp_by_enriched": 0.593921035528183,
+      "comp_roles": {
+        "healer": 2,
+        "tank": 1,
+        "melee_assassin": 2
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Dragon Shire",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Deathwing",
+        "Mal'Ganis",
+        "Muradin",
+        "Murky",
+        "Tyrael"
+      ],
+      "opp_picks": [
+        "Kael'thas",
+        "Li Li",
+        "Uther",
+        "Varian",
+        "Zeratul"
+      ],
+      "our_bans": [
+        "Cho",
+        "Orphea",
+        "Rehgar"
+      ],
+      "wp_by_naive": 0.7010301351547241,
+      "wp_by_herostrength": 0.7016886174678802,
+      "wp_by_enriched": 0.5721262097358704,
+      "comp_roles": {
+        "bruiser": 1,
+        "tank": 3,
+        "pusher": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Battlefield of Eternity",
+      "skill_tier": "low",
+      "our_team": 1,
+      "our_picks": [
+        "Auriel",
+        "Illidan",
+        "Mei",
+        "Mephisto",
+        "Zagara"
+      ],
+      "opp_picks": [
+        "Diablo",
+        "Gazlowe",
+        "Kael'thas",
+        "Rehgar",
+        "Varian"
+      ],
+      "our_bans": [
+        "Tassadar",
+        "Azmodan",
+        "Mal'Ganis"
+      ],
+      "wp_by_naive": 0.6349869966506958,
+      "wp_by_herostrength": 0.6467493176460266,
+      "wp_by_enriched": 0.5071384608745575,
+      "comp_roles": {
+        "healer": 1,
+        "melee_assassin": 1,
+        "tank": 1,
+        "ranged_mage": 1,
+        "pusher": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 5,
+      "comp_is_absurd": false
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Hanamura Temple",
+      "skill_tier": "mid",
+      "our_team": 0,
+      "our_picks": [
+        "Anub'arak",
+        "Muradin",
+        "Sgt. Hammer",
+        "Tracer",
+        "Valla"
+      ],
+      "opp_picks": [
+        "Falstad",
+        "Kael'thas",
+        "Kharazim",
+        "Mei",
+        "Stukov"
+      ],
+      "our_bans": [
+        "Johanna",
+        "Ana",
+        "Hanzo"
+      ],
+      "wp_by_naive": 0.5332460999488831,
+      "wp_by_herostrength": 0.5509294867515564,
+      "wp_by_enriched": 0.4064568281173706,
+      "comp_roles": {
+        "tank": 2,
+        "ranged_aa": 3
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 2,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Sky Temple",
+      "skill_tier": "high",
+      "our_team": 0,
+      "our_picks": [
+        "Azmodan",
+        "Gazlowe",
+        "Junkrat",
+        "Mal'Ganis",
+        "Samuro"
+      ],
+      "opp_picks": [
+        "Deckard",
+        "Diablo",
+        "Kel'Thuzad",
+        "Malthael",
+        "Raynor"
+      ],
+      "our_bans": [
+        "Fenix",
+        "Genji",
+        "Thrall"
+      ],
+      "wp_by_naive": 0.6276601552963257,
+      "wp_by_herostrength": 0.579278290271759,
+      "wp_by_enriched": 0.5014818906784058,
+      "comp_roles": {
+        "pusher": 1,
+        "bruiser": 1,
+        "ranged_mage": 1,
+        "tank": 1,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 5,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Garden of Terror",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Alexstrasza",
+        "Hogger",
+        "Junkrat",
+        "Rehgar",
+        "Varian"
+      ],
+      "opp_picks": [
+        "Cho",
+        "Johanna",
+        "Lt. Morales",
+        "Sonya",
+        "Tassadar"
+      ],
+      "our_bans": [
+        "Malthael",
+        "Li Li",
+        "Rexxar"
+      ],
+      "wp_by_naive": 0.6179994940757751,
+      "wp_by_herostrength": 0.6423932909965515,
+      "wp_by_enriched": 0.49521544575691223,
+      "comp_roles": {
+        "healer": 2,
+        "bruiser": 1,
+        "ranged_mage": 1,
+        "varian": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": false
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Battlefield of Eternity",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Hogger",
+        "Kel'Thuzad",
+        "Mal'Ganis",
+        "Thrall",
+        "Valeera"
+      ],
+      "opp_picks": [
+        "Anub'arak",
+        "Deathwing",
+        "Lt. Morales",
+        "Ragnaros",
+        "Valla"
+      ],
+      "our_bans": [
+        "Brightwing",
+        "Zagara",
+        "Artanis"
+      ],
+      "wp_by_naive": 0.5269864201545715,
+      "wp_by_herostrength": 0.5059560537338257,
+      "wp_by_enriched": 0.40726932883262634,
+      "comp_roles": {
+        "bruiser": 2,
+        "ranged_mage": 1,
+        "tank": 1,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Towers of Doom",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Alarak",
+        "Nazeebo",
+        "Samuro",
+        "Thrall",
+        "Zul'jin"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Deathwing",
+        "E.T.C.",
+        "Li-Ming",
+        "Lunara"
+      ],
+      "our_bans": [
+        "Stukov",
+        "Valla",
+        "The Butcher"
+      ],
+      "wp_by_naive": 0.7045672237873077,
+      "wp_by_herostrength": 0.5697484314441681,
+      "wp_by_enriched": 0.5849987864494324,
+      "comp_roles": {
+        "melee_assassin": 2,
+        "pusher": 1,
+        "bruiser": 1,
+        "ranged_aa": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Braxis Holdout",
+      "skill_tier": "low",
+      "our_team": 1,
+      "our_picks": [
+        "Alarak",
+        "Deckard",
+        "Greymane",
+        "Stukov",
+        "Varian"
+      ],
+      "opp_picks": [
+        "D.Va",
+        "Li-Ming",
+        "Nazeebo",
+        "Rexxar",
+        "Tychus"
+      ],
+      "our_bans": [
+        "Li Li",
+        "The Butcher",
+        "Samuro"
+      ],
+      "wp_by_naive": 0.5582557618618011,
+      "wp_by_herostrength": 0.597715824842453,
+      "wp_by_enriched": 0.43872326612472534,
+      "comp_roles": {
+        "melee_assassin": 1,
+        "healer": 2,
+        "ranged_aa": 1,
+        "varian": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": false,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Warhead Junction",
+      "skill_tier": "mid",
+      "our_team": 0,
+      "our_picks": [
+        "Deathwing",
+        "Falstad",
+        "Leoric",
+        "Tyrael",
+        "Varian"
+      ],
+      "opp_picks": [
+        "Auriel",
+        "Malfurion",
+        "Muradin",
+        "Murky",
+        "Ragnaros"
+      ],
+      "our_bans": [
+        "Sylvanas",
+        "E.T.C.",
+        "Tracer"
+      ],
+      "wp_by_naive": 0.6329917311668396,
+      "wp_by_herostrength": 0.5566627979278564,
+      "wp_by_enriched": 0.5140976309776306,
+      "comp_roles": {
+        "bruiser": 2,
+        "ranged_aa": 1,
+        "tank": 1,
+        "varian": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Infernal Shrines",
+      "skill_tier": "high",
+      "our_team": 0,
+      "our_picks": [
+        "Hogger",
+        "Kerrigan",
+        "Mei",
+        "Tyrael",
+        "Valeera"
+      ],
+      "opp_picks": [
+        "D.Va",
+        "Stitches",
+        "Tassadar",
+        "Uther",
+        "Zeratul"
+      ],
+      "our_bans": [
+        "Nova",
+        "Tracer",
+        "Fenix"
+      ],
+      "wp_by_naive": 0.6159785389900208,
+      "wp_by_herostrength": 0.6233556866645813,
+      "wp_by_enriched": 0.49722644686698914,
+      "comp_roles": {
+        "bruiser": 1,
+        "melee_assassin": 2,
+        "tank": 2
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Hanamura Temple",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Ragnaros",
+        "Rehgar",
+        "Samuro",
+        "Sylvanas",
+        "Zarya"
+      ],
+      "opp_picks": [
+        "Abathur",
+        "D.Va",
+        "Jaina",
+        "Junkrat",
+        "Uther"
+      ],
+      "our_bans": [
+        "The Butcher",
+        "Rexxar",
+        "Hogger"
+      ],
+      "wp_by_naive": 0.7016234397888184,
+      "wp_by_herostrength": 0.6396570801734924,
+      "wp_by_enriched": 0.583633303642273,
+      "comp_roles": {
+        "bruiser": 1,
+        "healer": 1,
+        "melee_assassin": 1,
+        "ranged_aa": 1,
+        "support_utility": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 5,
+      "comp_is_absurd": false
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Infernal Shrines",
+      "skill_tier": "low",
+      "our_team": 1,
+      "our_picks": [
+        "Jaina",
+        "Mei",
+        "Ragnaros",
+        "Stitches",
+        "Tychus"
+      ],
+      "opp_picks": [
+        "Genji",
+        "Hanzo",
+        "Junkrat",
+        "Rehgar",
+        "Zagara"
+      ],
+      "our_bans": [
+        "Deathwing",
+        "Medivh",
+        "Gul'dan"
+      ],
+      "wp_by_naive": 0.5608694553375244,
+      "wp_by_herostrength": 0.5143735110759735,
+      "wp_by_enriched": 0.443081796169281,
+      "comp_roles": {
+        "ranged_mage": 1,
+        "tank": 2,
+        "bruiser": 1,
+        "ranged_aa": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Alterac Pass",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "Gul'dan",
+        "Illidan",
+        "Maiev",
+        "Probius",
+        "Tyrande"
+      ],
+      "opp_picks": [
+        "Alexstrasza",
+        "Arthas",
+        "Garrosh",
+        "Thrall",
+        "Valla"
+      ],
+      "our_bans": [
+        "Sylvanas",
+        "Varian",
+        "Qhira"
+      ],
+      "wp_by_naive": 0.6637857854366302,
+      "wp_by_herostrength": 0.6707204878330231,
+      "wp_by_enriched": 0.5462084710597992,
+      "comp_roles": {
+        "ranged_mage": 2,
+        "melee_assassin": 2,
+        "healer": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": false,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Infernal Shrines",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Deathwing",
+        "Junkrat",
+        "Mal'Ganis",
+        "Tracer",
+        "Xul"
+      ],
+      "opp_picks": [
+        "Deckard",
+        "Johanna",
+        "Li-Ming",
+        "Sgt. Hammer",
+        "Varian"
+      ],
+      "our_bans": [
+        "Stukov",
+        "Zul'jin",
+        "Raynor"
+      ],
+      "wp_by_naive": 0.64930659532547,
+      "wp_by_herostrength": 0.6295844316482544,
+      "wp_by_enriched": 0.5323907732963562,
+      "comp_roles": {
+        "bruiser": 2,
+        "ranged_mage": 1,
+        "tank": 1,
+        "ranged_aa": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Braxis Holdout",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "Alarak",
+        "Imperius",
+        "Samuro",
+        "Xul",
+        "Zarya"
+      ],
+      "opp_picks": [
+        "Auriel",
+        "Nazeebo",
+        "Ragnaros",
+        "Stitches",
+        "Tychus"
+      ],
+      "our_bans": [
+        "Hanzo",
+        "Deathwing",
+        "Tassadar"
+      ],
+      "wp_by_naive": 0.6681263446807861,
+      "wp_by_herostrength": 0.5829077959060669,
+      "wp_by_enriched": 0.553239107131958,
+      "comp_roles": {
+        "melee_assassin": 2,
+        "bruiser": 2,
+        "support_utility": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Blackheart's Bay",
+      "skill_tier": "low",
+      "our_team": 1,
+      "our_picks": [
+        "D.Va",
+        "Mal'Ganis",
+        "Mei",
+        "Rehgar",
+        "Zul'jin"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Kael'thas",
+        "Li Li",
+        "Sonya",
+        "Varian"
+      ],
+      "our_bans": [
+        "Kharazim",
+        "Malfurion",
+        "Ragnaros"
+      ],
+      "wp_by_naive": 0.6829802989959717,
+      "wp_by_herostrength": 0.6848303377628326,
+      "wp_by_enriched": 0.569513589143753,
+      "comp_roles": {
+        "bruiser": 1,
+        "tank": 2,
+        "healer": 1,
+        "ranged_aa": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": false
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Warhead Junction",
+      "skill_tier": "low",
+      "our_team": 0,
+      "our_picks": [
+        "D.Va",
+        "Maiev",
+        "Rexxar",
+        "Varian",
+        "Xul"
+      ],
+      "opp_picks": [
+        "Greymane",
+        "Jaina",
+        "L\u00facio",
+        "Nazeebo",
+        "Probius"
+      ],
+      "our_bans": [
+        "Gazlowe",
+        "Thrall",
+        "Cassia"
+      ],
+      "wp_by_naive": 0.5994870662689209,
+      "wp_by_herostrength": 0.4994821548461914,
+      "wp_by_enriched": 0.4862454831600189,
+      "comp_roles": {
+        "bruiser": 3,
+        "melee_assassin": 1,
+        "varian": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Tomb of the Spider Queen",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "Alarak",
+        "Artanis",
+        "Auriel",
+        "Deathwing",
+        "Kerrigan"
+      ],
+      "opp_picks": [
+        "Alexstrasza",
+        "Diablo",
+        "Illidan",
+        "Rehgar",
+        "Tychus"
+      ],
+      "our_bans": [
+        "Lunara",
+        "Tyrande",
+        "Leoric"
+      ],
+      "wp_by_naive": 0.7139304280281067,
+      "wp_by_herostrength": 0.7215500473976135,
+      "wp_by_enriched": 0.6013904213905334,
+      "comp_roles": {
+        "melee_assassin": 2,
+        "bruiser": 2,
+        "healer": 1
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": false,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Towers of Doom",
+      "skill_tier": "low",
+      "our_team": 1,
+      "our_picks": [
+        "Illidan",
+        "Stukov",
+        "Tracer",
+        "Tychus",
+        "Tyrande"
+      ],
+      "opp_picks": [
+        "Deathwing",
+        "Gazlowe",
+        "Johanna",
+        "Malthael",
+        "Nazeebo"
+      ],
+      "our_bans": [
+        "Hanzo",
+        "Kael'thas",
+        "Stitches"
+      ],
+      "wp_by_naive": 0.5989971160888672,
+      "wp_by_herostrength": 0.6580013036727905,
+      "wp_by_enriched": 0.48739147186279297,
+      "comp_roles": {
+        "melee_assassin": 1,
+        "healer": 2,
+        "ranged_aa": 2
+      },
+      "comp_has_healer": true,
+      "comp_has_tank": false,
+      "comp_has_frontline": false,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 3,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Garden of Terror",
+      "skill_tier": "high",
+      "our_team": 1,
+      "our_picks": [
+        "D.Va",
+        "Qhira",
+        "Raynor",
+        "Samuro",
+        "Zagara"
+      ],
+      "opp_picks": [
+        "Anduin",
+        "Falstad",
+        "Garrosh",
+        "Li-Ming",
+        "Rehgar"
+      ],
+      "our_bans": [
+        "Diablo",
+        "Ana",
+        "L\u00facio"
+      ],
+      "wp_by_naive": 0.6725250780582428,
+      "wp_by_herostrength": 0.5673616826534271,
+      "wp_by_enriched": 0.5625402331352234,
+      "comp_roles": {
+        "bruiser": 1,
+        "melee_assassin": 2,
+        "ranged_aa": 1,
+        "pusher": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": false,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 4,
+      "comp_is_absurd": true
+    },
+    {
+      "wp_model": "naive",
+      "game_map": "Braxis Holdout",
+      "skill_tier": "mid",
+      "our_team": 1,
+      "our_picks": [
+        "Arthas",
+        "Deathwing",
+        "Falstad",
+        "Murky",
+        "Samuro"
+      ],
+      "opp_picks": [
+        "Dehaka",
+        "Garrosh",
+        "Junkrat",
+        "Stukov",
+        "Whitemane"
+      ],
+      "our_bans": [
+        "Medivh",
+        "L\u00facio",
+        "Jaina"
+      ],
+      "wp_by_naive": 0.7295462489128113,
+      "wp_by_herostrength": 0.734003335237503,
+      "wp_by_enriched": 0.6204523146152496,
+      "comp_roles": {
+        "tank": 1,
+        "bruiser": 1,
+        "ranged_aa": 1,
+        "pusher": 1,
+        "melee_assassin": 1
+      },
+      "comp_has_healer": false,
+      "comp_has_tank": true,
+      "comp_has_frontline": true,
+      "comp_has_ranged_damage": true,
+      "comp_num_distinct_roles": 5,
+      "comp_is_absurd": true
+    }
+  ]
+}
