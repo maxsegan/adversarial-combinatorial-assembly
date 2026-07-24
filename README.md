@@ -1,4 +1,4 @@
-# Adversarial Combinatorial Assembly: Diagnosing and Repairing Out-of-Distribution Failure in MOBA Draft Policies
+# Diagnosing and Repairing Out-of-Distribution Failure in MOBA Draft Policies
 
 **Authors:** Max Segan, Ernest Pysher, James Frankel
 
