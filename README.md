@@ -1,6 +1,6 @@
 # Diagnosing and Repairing Out-of-Distribution Failure in MOBA Draft Policies
 
-**Authors:** Max Segan, Ernest Pysher, James Frankel
+**Authors:** Max Segan, Ernest Pysher, James Frankel, Hod Lipson
 
 Code release for the paper. This repository contains the training, evaluation, and
 reproduction scripts for the win-probability models, behavioral-cloning draft models,
