@@ -64,7 +64,7 @@ import torch
 
 WORKER = os.path.join(TRAINING_DIR, "train_mcts_worker.py")
 MODELS_DIR = common.MODELS_DIR
-MCTS_RUNS_DIR = os.path.join(RERUN_DIR, "mcts_runs")
+MCTS_RUNS_DIR = common.MCTS_RUNS_DIR
 RESULTS_PATH = os.path.join(common.RESULTS_DIR, "mcts_experiment_results.json")
 SEEDS_PER_EXPERIMENT = 15
 NUM_GPUS = common.NUM_GPUS
@@ -235,7 +235,7 @@ def launch(name, cfg, gpu_id):
     log = os.path.join(common.LOGS_DIR, f"mcts_{name}.log")
     wp_type = cfg["wp"]
     env = os.environ.copy()
-    env["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
+    env["CUDA_VISIBLE_DEVICES"] = str(common.GPU_IDS[gpu_id])
     env["MCTS_SAVE_DIR"] = save_dir
     env["MCTS_WP_MODEL"] = WORKER_WP_TYPE.get(wp_type, wp_type)
     env["MCTS_WP_PATH"] = wp_ckpt_path(wp_type)
@@ -601,11 +601,17 @@ def main():
                     help="build kernel configs, run M/N ablation assertions, exit")
     args = ap.parse_args()
 
-    # Corrected M2/N2 ablations: expand the retrained reduced-input WP models
-    # to the kernel's 283-dim layout (skip-if-current, equivalence-verified).
-    ensure_expanded_checkpoints()
+    # Only the WP checkpoints the selected runs use are required (a namespace
+    # rerun of one config must not need the whole phase1 suite).
+    needed_wp = {EXPERIMENTS[e]["wp"] for e in EXPERIMENTS
+                 for s in range(SEEDS_PER_EXPERIMENT)
+                 if not args.only or args.only in run_name(e, s)}
+    if needed_wp & {"relational_trained", "absolute_trained"}:
+        # Corrected M2/N2 ablations: expand the retrained reduced-input WP
+        # models to the kernel's 283-dim layout (skip-if-current, verified).
+        ensure_expanded_checkpoints()
 
-    for wp_type, fname in WP_CHECKPOINTS.items():
+    for wp_type in sorted(needed_wp):
         p = wp_ckpt_path(wp_type)
         if not os.path.exists(p):
             raise RuntimeError(f"Missing rerun2026 WP checkpoint for '{wp_type}': {p}")

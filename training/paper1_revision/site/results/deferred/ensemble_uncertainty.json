@@ -1,0 +1,131 @@
+{
+ "members": [
+  "ens_full_a256_h0_s0",
+  "ens_full_a256_h0_s1",
+  "ens_full_a256_h1_s0",
+  "ens_full_a256_h1_s1",
+  "ens_full_a512_h0_s0",
+  "ens_full_a512_h0_s1",
+  "ens_full_a512_h1_s0",
+  "ens_full_a512_h1_s1",
+  "ens_minus_role_counts",
+  "ens_minus_team_avg_wr",
+  "ens_minus_map_delta",
+  "ens_minus_pairwise_counters",
+  "ens_minus_pairwise_synergies",
+  "ens_minus_counter_detail",
+  "ens_minus_meta_strength",
+  "ens_minus_draft_diversity",
+  "ens_minus_comp_wr",
+  "ens_naive_a256_h0",
+  "ens_naive_a256_h1",
+  "ens_naive_a512_h0"
+ ],
+ "sets": {
+  "held_out_human": {
+   "n": 2000,
+   "median_x1e3": 0.4053713637404144,
+   "p95_x1e3": 1.1943371500819921,
+   "ratio_to_human_median": 1.0,
+   "frac_above_human_p95": 0.05
+  },
+  "mcts_F_oof": {
+   "n": 2000,
+   "median_x1e3": 0.5638642469421029,
+   "p95_x1e3": 1.570295775309205,
+   "ratio_to_human_median": 1.3909819424323762,
+   "frac_above_human_p95": 0.121
+  },
+  "tournament_mcts": {
+   "n": 2000,
+   "median_x1e3": 0.7663849974051118,
+   "p95_x1e3": 2.5674570351839066,
+   "ratio_to_human_median": 1.89057507746373,
+   "frac_above_human_p95": 0.265
+  },
+  "tournament_constrained_mcts": {
+   "n": 2000,
+   "median_x1e3": 0.7477024337276816,
+   "p95_x1e3": 2.443010685965419,
+   "ratio_to_human_median": 1.844487550448887,
+   "frac_above_human_p95": 0.237
+  },
+  "tournament_enriched": {
+   "n": 2000,
+   "median_x1e3": 0.7562532555311918,
+   "p95_x1e3": 2.56663141772151,
+   "ratio_to_human_median": 1.8655813487986534,
+   "frac_above_human_p95": 0.272
+  },
+  "tournament_constrained_greedy": {
+   "n": 2000,
+   "median_x1e3": 0.7368995575234294,
+   "p95_x1e3": 2.6008347049355507,
+   "ratio_to_human_median": 1.817838218082208,
+   "frac_above_human_p95": 0.2605
+  },
+  "tournament_k_oof": {
+   "n": 2000,
+   "median_x1e3": 0.8264473872259259,
+   "p95_x1e3": 2.767230849713087,
+   "ratio_to_human_median": 2.0387414137994067,
+   "frac_above_human_p95": 0.315
+  },
+  "tournament_gourdeau": {
+   "n": 2000,
+   "median_x1e3": 0.8745207451283932,
+   "p95_x1e3": 2.977723488584161,
+   "ratio_to_human_median": 2.1573323213042883,
+   "frac_above_human_p95": 0.338
+  },
+  "tournament_gourdeau_disc": {
+   "n": 2000,
+   "median_x1e3": 0.5225334316492081,
+   "p95_x1e3": 1.7557019600644708,
+   "ratio_to_human_median": 1.2890240366949555,
+   "frac_above_human_p95": 0.118
+  },
+  "tournament_cql_naive_a1.0": {
+   "n": 2000,
+   "median_x1e3": 0.529681914485991,
+   "p95_x1e3": 1.7036601202562451,
+   "ratio_to_human_median": 1.3066584417768117,
+   "frac_above_human_p95": 0.108
+  },
+  "tournament_cql_enr_a2.0": {
+   "n": 2000,
+   "median_x1e3": 0.5547287873923779,
+   "p95_x1e3": 1.7146605532616377,
+   "ratio_to_human_median": 1.3684459165389067,
+   "frac_above_human_p95": 0.1235
+  },
+  "tournament_gd": {
+   "n": 2000,
+   "median_x1e3": 0.5298232426866889,
+   "p95_x1e3": 1.5822084387764335,
+   "ratio_to_human_median": 1.3070070806135412,
+   "frac_above_human_p95": 0.1225
+  },
+  "tournament_mcq_t0.5": {
+   "n": 2000,
+   "median_x1e3": 0.6905003683641553,
+   "p95_x1e3": 2.5891519617289305,
+   "ratio_to_human_median": 1.7033772736012196,
+   "frac_above_human_p95": 0.2555
+  },
+  "synthetic_degenerate": {
+   "n": 500,
+   "median_x1e3": 1.526165404357016,
+   "p95_x1e3": 4.127865191549063,
+   "ratio_to_human_median": 3.7648574637213863,
+   "frac_above_human_p95": 0.602
+  },
+  "degenerate_probes": {
+   "n": 6,
+   "median_x1e3": 2.290381584316492,
+   "p95_x1e3": 2.8965617530047894,
+   "ratio_to_human_median": 5.65008234223267,
+   "frac_above_human_p95": 1.0
+  }
+ }
+}

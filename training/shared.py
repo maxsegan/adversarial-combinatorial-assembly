@@ -6,7 +6,8 @@ import os
 import json
 import numpy as np
 
-# 90 heroes sorted alphabetically — must match src/lib/data/hero-roles.ts
+# v1: the 90 heroes sorted alphabetically. The site mirrors the encoding in
+# src/lib/draft/encoding.ts (v2 below); hero roles in src/lib/data/hero-roles.ts.
 HEROES = [
     "Abathur","Alarak","Alexstrasza","Ana","Anduin","Anub'arak","Artanis",
     "Arthas","Auriel","Azmodan","Blaze","Brightwing","Cassia","Chen","Cho",
@@ -23,6 +24,18 @@ HEROES = [
     "Whitemane","Xul","Yrel","Zagara","Zarya","Zeratul","Zul'jin",
 ]
 
+# HOTS_HERO_SET selects the encoding. "v1" (default): the 90 heroes and 14 maps
+# every research model, snapshot and frozen artifact was built with. "v2"
+# (production since 2026-10, opt-in): v1 with Xal'atath (patch 2.57) and
+# Haunted Mines APPENDED, so every v1 index keeps its meaning and a v1 vector
+# is a prefix-aligned slice of a v2 one. Never re-sort: the site's HEROES/MAPS
+# lists mirror these indices.
+HERO_SET = os.environ.get("HOTS_HERO_SET", "v1")
+if HERO_SET not in ("v1", "v2"):
+    raise ValueError(f"HOTS_HERO_SET must be v1 or v2, got {HERO_SET!r}")
+if HERO_SET == "v2":
+    HEROES = HEROES + ["Xal'atath"]
+
 NUM_HEROES = len(HEROES)
 HERO_TO_IDX = {h: i for i, h in enumerate(HEROES)}
 
@@ -33,6 +46,8 @@ MAPS = [
     "Sky Temple", "Tomb of the Spider Queen", "Towers of Doom",
     "Volskaya Foundry", "Warhead Junction",
 ]
+if HERO_SET == "v2":
+    MAPS = MAPS + ["Haunted Mines"]
 NUM_MAPS = len(MAPS)
 MAP_TO_IDX = {m: i for i, m in enumerate(MAPS)}
 
@@ -93,9 +108,33 @@ HERO_ROLE_FINE = {
     "Varian": "varian",
 }
 
+if HERO_SET == "v2":
+    # 2.57 (2026-09-28); Blizzard role Ranged Assassin, ability-damage caster
+    HERO_ROLE_FINE["Xal'atath"] = "ranged_mage"
+
 FINE_ROLE_NAMES = ["tank", "bruiser", "healer", "ranged_aa", "ranged_mage",
                    "melee_assassin", "support_utility", "varian", "pusher"]
 FINE_ROLE_TO_IDX = {r: i for i, r in enumerate(FINE_ROLE_NAMES)}
+
+def tie_hero_columns(weight, heroes):
+    """Tie the one-hot identity columns of `heroes` (both team blocks) in a
+    first-layer weight (out x in, inputs t0[NUM_HEROES] then t1[NUM_HEROES])
+    to the mean of their fine-role peers' columns. Called after every
+    optimizer step, it removes the hero's own identity effect: a hero with too
+    few games to learn one (a new release) is then valued through its
+    (shrunk) statistics and its role, like an average hero of that role."""
+    import torch
+    with torch.no_grad():
+        for h in heroes:
+            role = HERO_ROLE_FINE.get(h)
+            peers = [HERO_TO_IDX[p] for p, r in HERO_ROLE_FINE.items()
+                     if r == role and p != h and p in HERO_TO_IDX and p not in heroes]
+            if not peers:
+                continue
+            i = HERO_TO_IDX[h]
+            for off in (0, NUM_HEROES):
+                weight[:, off + i] = weight[:, [off + j for j in peers]].mean(1)
+
 
 # Blizzard 6-role mapping (for composition checks)
 FINE_TO_BLIZZ_ROLE = {
@@ -172,7 +211,10 @@ def tier_to_one_hot(tier: str) -> np.ndarray:
 _REPLAY_CACHE_PATH = os.path.join(os.path.dirname(__file__), ".replay_cache.json")
 
 
-_REPLAY_SNAPSHOT_PATH = os.path.join(
+# REPLAY_SNAPSHOT_PATH points a run at a different pinned snapshot (the
+# rerun2026 namespaces use it for the 2026-09-01 tournament refresh); the
+# default stays the paper's dataset of record.
+_REPLAY_SNAPSHOT_PATH = os.environ.get("REPLAY_SNAPSHOT_PATH") or os.path.join(
     os.path.dirname(__file__), "snapshots", "replay_snapshot_2026-05-22_1956753.json"
 )
 
@@ -185,13 +227,26 @@ def load_replay_data(limit: int | None = None, force_refresh: bool = False) -> l
     (1,956,753 replays) — the paper's dataset of record. Set REPLAY_SNAPSHOT=0
     to use the live cache/DB path."""
 
+    # HOTS_CORPUS_PATH: a corpus dump (gzip pickle of row dicts, written by
+    # production_refresh/refresh.py dump) for machines without DB access.
+    corpus = os.environ.get("HOTS_CORPUS_PATH")
+    if corpus:
+        import gzip
+        import pickle
+        with gzip.open(corpus, "rb") as f:
+            rows = pickle.load(f)
+        if limit:
+            rows = rows[:limit]
+        print(f"Loaded {len(rows)} replays from corpus dump {corpus}")
+        return rows
+
     if os.environ.get("REPLAY_SNAPSHOT", "1") != "0" and not force_refresh:
         if os.path.exists(_REPLAY_SNAPSHOT_PATH):
             with open(_REPLAY_SNAPSHOT_PATH) as f:
                 rows = json.load(f)
             if limit:
                 rows = rows[:limit]
-            print(f"Loaded {len(rows)} replays from pinned snapshot 2026-05-22")
+            print(f"Loaded {len(rows)} replays from pinned snapshot {os.path.basename(_REPLAY_SNAPSHOT_PATH)}")
             return rows
 
     # Try local cache first

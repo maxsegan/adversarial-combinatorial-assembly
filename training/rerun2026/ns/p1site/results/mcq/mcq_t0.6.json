@@ -1,0 +1,14 @@
+{
+  "model": "mcq_t0.6",
+  "drafts": 200,
+  "rich_metrics": {
+    "healer_rate": 84.5,
+    "degen_rate": 30.5,
+    "counter": -0.22,
+    "synergy": 0.25,
+    "distinct_heroes": 79,
+    "entropy": 5.33,
+    "top10_concentration": 52.3,
+    "gd_similarity": 4.5
+  }
+}

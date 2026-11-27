@@ -133,7 +133,8 @@ def replay_to_enriched_transitions(replay, stats, group_indices, enriched_cols, 
             valid[idx] = 0.0
 
         slot = step.get("player_slot", 0)
-        acting_team = 0 if slot <= 4 else 1
+        # picks carry the player's seat (0-4 team 0, 5-9 team 1); bans carry the team as 1 or 2
+        acting_team = (slot - 1) if step_type == 0 else (0 if slot <= 4 else 1)
         outcome = 1.0 if winner == acting_team else 0.0
 
         transitions.append({
@@ -189,8 +190,10 @@ def replay_to_enriched_transitions(replay, stats, group_indices, enriched_cols, 
             valid[idx] = 0.0
 
         slot = step.get("player_slot", 0)
-        acting_team = 0 if slot <= 4 else 1
-        outcome = 1.0 if winner != acting_team else 0.0
+        # picks carry the player's seat (0-4 team 0, 5-9 team 1); bans carry the team as 1 or 2
+        acting_team = (slot - 1) if step_type == 0 else (0 if slot <= 4 else 1)
+        # the actor's outcome does not depend on which slot its team occupies
+        outcome = 1.0 if winner == acting_team else 0.0
 
         transitions.append({
             "state": state,
@@ -203,12 +206,14 @@ def replay_to_enriched_transitions(replay, stats, group_indices, enriched_cols, 
         if step_type == 0:
             bans2[hero_idx] = 1.0
         else:
+            # *_2 hold the original teams' picks; the swapped state above
+            # places team 1 first, so each team changes slot
             if acting_team == 0:
-                team1_picks_mh2[hero_idx] = 1.0
-                team1_heroes2.append(hero)
-            else:
                 team0_picks_mh2[hero_idx] = 1.0
                 team0_heroes2.append(hero)
+            else:
+                team1_picks_mh2[hero_idx] = 1.0
+                team1_heroes2.append(hero)
 
     return transitions
 

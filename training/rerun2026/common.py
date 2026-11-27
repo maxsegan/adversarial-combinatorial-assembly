@@ -27,24 +27,40 @@ import subprocess
 
 TRAINING_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RERUN_DIR = os.path.join(TRAINING_DIR, "rerun2026")
-MODELS_DIR = os.path.join(RERUN_DIR, "models")
+# RERUN_NS=<name> runs the whole suite in an isolated namespace
+# (rerun2026/ns/<name>/{models,logs,results,feature_cache,mcts_runs}) against
+# a different snapshot (REPLAY_SNAPSHOT_PATH) and stats file (WP_STATS_PATH),
+# leaving the paper's July artifacts untouched. Unset = the paper rerun.
+RERUN_NS = os.environ.get("RERUN_NS", "")
+NS_DIR = os.path.join(RERUN_DIR, "ns", RERUN_NS) if RERUN_NS else RERUN_DIR
+MODELS_DIR = os.path.join(NS_DIR, "models")
 META_DIR = os.path.join(MODELS_DIR, "meta")
-LOGS_DIR = os.path.join(RERUN_DIR, "logs")
-RESULTS_DIR = os.path.join(RERUN_DIR, "results")
-CACHE_DIR = os.path.join(RERUN_DIR, "feature_cache")
+LOGS_DIR = os.path.join(NS_DIR, "logs")
+RESULTS_DIR = os.path.join(NS_DIR, "results")
+CACHE_DIR = os.path.join(NS_DIR, "feature_cache")
+MCTS_RUNS_DIR = os.path.join(NS_DIR, "mcts_runs")
 
-SNAPSHOT_PATH = os.path.join(TRAINING_DIR, "snapshots",
-                             "replay_snapshot_2026-05-22_1956753.json")
-FROZEN_STATS_PATH = os.path.join(TRAINING_DIR, "frozen_stats_2026-05-19.json")
+SNAPSHOT_PATH = os.environ.get("REPLAY_SNAPSHOT_PATH") or os.path.join(
+    TRAINING_DIR, "snapshots", "replay_snapshot_2026-05-22_1956753.json")
+FROZEN_STATS_PATH = os.environ.get("WP_STATS_PATH") or os.path.join(
+    TRAINING_DIR, "frozen_stats_2026-05-19.json")
 EXCLUDE_IDS_PATH = os.path.join(RERUN_DIR, "pre255_exclude_ids.json")
 
 # All pre-2.55 replays have replay_id <= this (verified against DB); the
 # exclusion list only needs to cover ids at or below it.
 PRE255_MAX_REPLAY_ID = 63653039
 
-NUM_GPUS = int(os.environ.get("NUM_GPUS", "4"))
-# GPU to deprioritize (thermal throttling). Heavy jobs avoid it.
-SLOW_GPU = NUM_GPUS - 1
+# RERUN_GPU_IDS="1,2" restricts pools to those physical GPUs (pool slot i ->
+# physical id GPU_IDS[i]); default = 0..NUM_GPUS-1.
+if os.environ.get("RERUN_GPU_IDS"):
+    GPU_IDS = [int(x) for x in os.environ["RERUN_GPU_IDS"].split(",") if x.strip()]
+    NUM_GPUS = len(GPU_IDS)
+else:
+    NUM_GPUS = int(os.environ.get("NUM_GPUS", "4"))
+    GPU_IDS = list(range(NUM_GPUS))
+# GPU to deprioritize (thermal throttling). Heavy jobs avoid it. Pool-slot
+# index; RERUN_SLOW_GPU=-1 disables (no throttled GPU in the pool).
+SLOW_GPU = int(os.environ.get("RERUN_SLOW_GPU", NUM_GPUS - 1))
 REPLAY_LIMIT = int(os.environ.get("RERUN_REPLAY_LIMIT", "0")) or None
 
 SEED = 42
@@ -72,7 +88,7 @@ SPLIT_META_PATH = os.path.join(CACHE_DIR, "split_meta.json")
 def setup():
     """Create dirs, pin env, put training/ on sys.path. Call first in every entry point."""
     os.environ.setdefault("REPLAY_SNAPSHOT", "1")
-    for d in (MODELS_DIR, META_DIR, LOGS_DIR, RESULTS_DIR, CACHE_DIR):
+    for d in (MODELS_DIR, META_DIR, LOGS_DIR, RESULTS_DIR, CACHE_DIR, MCTS_RUNS_DIR):
         os.makedirs(d, exist_ok=True)
     if TRAINING_DIR not in sys.path:
         sys.path.insert(0, TRAINING_DIR)
@@ -81,6 +97,30 @@ def setup():
                            "StatsCache would silently fall back to the live DB.")
     if not os.path.exists(SNAPSHOT_PATH):
         raise RuntimeError(f"Pinned replay snapshot missing: {SNAPSHOT_PATH}")
+    require_ns_hooks()
+
+
+def require_ns_hooks():
+    """oct2026 needs its import hooks (paper1_revision/oct2026_site): without
+    them StatsCache silently reads the live src/lib/data/compositions.json
+    instead of the namespace's own-corpus table, and constrained_search
+    defaults to the wrong MCTS checkpoint. Fail loudly instead."""
+    if RERUN_NS != "oct2026":
+        return
+    sc = sys.modules.get("sitecustomize")
+    comp = os.environ.get("P1R_COMP_PATH", "")
+    problems = []
+    if not (sc and getattr(sc, "__file__", "") and
+            os.path.basename(os.path.dirname(sc.__file__)) == "oct2026_site"):
+        problems.append("paper1_revision/oct2026_site/sitecustomize.py is not loaded "
+                        "(put that directory first on PYTHONPATH)")
+    if not comp or not os.path.exists(comp):
+        problems.append(f"P1R_COMP_PATH unset or missing ({comp!r})")
+    if not os.environ.get("P1R_MCTS_CKPT"):
+        problems.append("P1R_MCTS_CKPT unset")
+    if problems:
+        raise RuntimeError("RERUN_NS=oct2026 without its environment: " + "; ".join(problems) +
+                           ". Use oct2026_refresh.base_env (see paper1_revision/oct2026_refresh.py).")
 
 
 def load_exclude_ids():
@@ -119,9 +159,18 @@ def fetch_exclusions():
     return ids
 
 
-def load_data():
-    """Load the pinned snapshot, filtered to patch 2.55. Single source of
-    truth for every phase."""
+# RERUN_SPLIT=p1val (paper-1 site-tier rebuild, namespace p1site): the paper's
+# test replays (the permutation split below, unchanged) are never trained or
+# selected on. load_split() returns (train, val) with val = the paper-1
+# revision's 2% hash validation set, so every early stop and checkpoint choice
+# uses validation games; load_data() returns train + val only. Rows whose
+# skill tier is 'unknown' (no recorded rank) are dropped after the split, so
+# split membership of every other replay is unchanged. Unset = original
+# behaviour.
+SPLIT_MODE = os.environ.get("RERUN_SPLIT", "")
+
+
+def _load_all():
     from shared import load_replay_data
     rows = load_replay_data(limit=REPLAY_LIMIT)
     exclude = load_exclude_ids()
@@ -133,9 +182,35 @@ def load_data():
     return rows
 
 
+def _p1val_split(rows, test_frac=FULL_TEST_FRAC, seed=SEED):
+    from shared import split_data
+    from overfit2026.data import splitmix64
+    train, test = split_data(rows, test_frac=test_frac, seed=seed)
+    is_val = lambda rid: splitmix64(int(rid) * 998244353 + 23) % 50 == 0   # paper1_revision.core.is_val
+    known = lambda r: r.get("skill_tier") in ("low", "mid", "high")
+    tr = [r for r in train if known(r) and not is_val(r["replay_id"])]
+    va = [r for r in train if known(r) and is_val(r["replay_id"])]
+    print(f"p1val split: train={len(tr)}, val={len(va)} (paper test {len(test)} held out)")
+    return tr, va
+
+
+def load_data():
+    """Load the pinned snapshot, filtered to patch 2.55. Single source of
+    truth for every phase."""
+    rows = _load_all()
+    if SPLIT_MODE == "p1val":
+        tr, va = _p1val_split(rows)
+        return tr + va
+    return rows
+
+
 def load_split(test_frac=FULL_TEST_FRAC, seed=SEED):
     """Replay-level train/test split of the filtered snapshot."""
     from shared import split_data
+    if SPLIT_MODE == "p1val":
+        if test_frac != FULL_TEST_FRAC or seed != SEED:
+            raise RuntimeError("p1val supports only the paper's 2% split")
+        return _p1val_split(_load_all())
     data = load_data()
     train, test = split_data(data, test_frac=test_frac, seed=seed)
     print(f"Split (test_frac={test_frac}, seed={seed}): "
@@ -281,7 +356,7 @@ def run_pool(jobs, num_gpus=None, dry_run=False, force=False, only=None):
         if job is None:
             return False
         env = os.environ.copy()
-        env["CUDA_VISIBLE_DEVICES"] = str(gpu_id)
+        env["CUDA_VISIBLE_DEVICES"] = str(GPU_IDS[gpu_id])
         env.update(job.env)
         log_path = os.path.join(LOGS_DIR, f"{job.name}.log")
         lf = open(log_path, "w")
@@ -289,7 +364,7 @@ def run_pool(jobs, num_gpus=None, dry_run=False, force=False, only=None):
                                 cwd=TRAINING_DIR, env=env,
                                 stdout=lf, stderr=subprocess.STDOUT)
         active[gpu_id] = (job, proc, lf)
-        print(f"  START {job.name} on GPU {gpu_id} (pid {proc.pid}) "
+        print(f"  START {job.name} on GPU {GPU_IDS[gpu_id]} (pid {proc.pid}) "
               f"[{len(queue)} queued]", flush=True)
         return True
 

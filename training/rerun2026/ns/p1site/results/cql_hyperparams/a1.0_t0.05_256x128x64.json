@@ -1,0 +1,20 @@
+{
+  "alpha": 1.0,
+  "tau": 0.05,
+  "hidden_dims": [
+    256,
+    128,
+    64
+  ],
+  "drafts": 200,
+  "rich_metrics": {
+    "healer_rate": 99.5,
+    "degen_rate": 4.5,
+    "counter": -0.17,
+    "synergy": -0.09,
+    "distinct_heroes": 52,
+    "entropy": 4.67,
+    "top10_concentration": 65.1,
+    "gd_similarity": 74.5
+  }
+}

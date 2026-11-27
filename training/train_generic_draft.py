@@ -21,6 +21,7 @@ Usage:
     pip install psycopg2-binary
     python training/train_generic_draft.py
 """
+import json
 import os
 import sys
 import numpy as np
@@ -132,6 +133,79 @@ class DraftDataset(Dataset):
         )
 
 
+class CompactDraftDataset(Dataset):
+    """DraftDataset streamed to disk and memory-mapped, for corpora whose
+    float32 sample arrays do not fit in RAM (2.4M replays -> ~30M samples:
+    35 GB of states + 11 GB of masks as float32).
+
+    Same samples, same tensors. States are stored as uint8: every entry is
+    0/1 except step_num = pick_number / 15, stored as pick_number and decoded
+    exactly as replay_to_training_samples computes it. The valid mask is not
+    stored: it is 1 - (team0 | team1 | bans), which is how the sample builder
+    defines it. Files: <cache_dir>/{states.u8,targets.i16,meta.json}; meta is
+    written last, so an interrupted build is redone and a finished one reused.
+    """
+    STEP_COL = NUM_HEROES * 3 + NUM_MAPS + NUM_TIERS
+
+    def __init__(self, data, cache_dir, chunk=200_000):
+        meta_p = os.path.join(cache_dir, "meta.json")
+        if not os.path.exists(meta_p):
+            self._build(data, cache_dir, chunk)
+        meta = json.load(open(meta_p))
+        assert meta["dim"] == INPUT_DIM, f"cache dim {meta['dim']} != {INPUT_DIM}"
+        self.n = meta["n"]
+        self.X = np.memmap(os.path.join(cache_dir, "states.u8"), dtype=np.uint8,
+                           mode="r", shape=(self.n, INPUT_DIM))
+        self.y = np.memmap(os.path.join(cache_dir, "targets.i16"), dtype=np.int16,
+                           mode="r", shape=(self.n,))
+
+    def _build(self, data, cache_dir, chunk):
+        os.makedirs(cache_dir, exist_ok=True)
+        n = 0
+        bx, by = [], []
+        with open(os.path.join(cache_dir, "states.u8"), "wb") as fx, \
+                open(os.path.join(cache_dir, "targets.i16"), "wb") as fy:
+            def flush():
+                if bx:
+                    np.stack(bx).tofile(fx)
+                    np.asarray(by, dtype=np.int16).tofile(fy)
+                    bx.clear()
+                    by.clear()
+            for d in data:
+                for x, target, _ in replay_to_training_samples(d):
+                    u = x.astype(np.uint8)
+                    u[self.STEP_COL] = int(round(x[self.STEP_COL] * 15))
+                    bx.append(u)
+                    by.append(target)
+                    n += 1
+                if len(bx) >= chunk:
+                    flush()
+            flush()
+        json.dump({"n": n, "dim": INPUT_DIM, "heroes": NUM_HEROES, "maps": NUM_MAPS},
+                  open(os.path.join(cache_dir, "meta.json"), "w"))
+
+    def decode(self, rows):
+        x = rows.astype(np.float32)
+        x[:, self.STEP_COL] = (rows[:, self.STEP_COL].astype(np.float64) / 15.0).astype(np.float32)
+        taken = np.minimum(x[:, :NUM_HEROES] + x[:, NUM_HEROES:2 * NUM_HEROES]
+                           + x[:, 2 * NUM_HEROES:3 * NUM_HEROES], 1.0)
+        return x, (1.0 - taken).astype(np.float32)
+
+    def __len__(self):
+        return self.n
+
+    def __getitems__(self, idx):
+        # batched fetch (DataLoader calls this with a batch's indices)
+        order = np.asarray(idx)
+        x, mask = self.decode(np.asarray(self.X[order]))
+        y = np.asarray(self.y[order], dtype=np.int64)
+        X, Y, M = torch.from_numpy(x), torch.from_numpy(y), torch.from_numpy(mask)
+        return [(X[i], Y[i], M[i]) for i in range(len(order))]
+
+    def __getitem__(self, idx):
+        return self.__getitems__([idx])[0]
+
+
 class GenericDraftModel(nn.Module):
     def __init__(self, dropout1=0.2, dropout2=0.1):
         super().__init__()
@@ -186,13 +260,57 @@ def train_single_model(
     patience = 10
     patience_counter = 0
 
-    for epoch in range(200):
+    # Opt-in epoch-level resume (GD_RESUME_PATH): after every epoch the model,
+    # optimizer, early-stopping state, data-order generator and RNG states are
+    # written atomically; a rerun of the same command continues from the last
+    # finished epoch. Unset = original behaviour.
+    resume_path = os.environ.get("GD_RESUME_PATH")
+    start_epoch = 0
+    st = None
+    if resume_path and os.path.exists(resume_path):
+        st = torch.load(resume_path, weights_only=False, map_location="cpu")
+        if st.get("loss_kind") != "legal":   # saved before the legal-target fix
+            print("  ignoring resume state saved with the old loss; starting fresh")
+            st = None
+    if st is not None:
+        model.load_state_dict(st["model"])
+        optimizer.load_state_dict(st["optimizer"])
+        best_test_loss, patience_counter = st["best_test_loss"], st["patience_counter"]
+        start_epoch = st["epoch"] + 1
+        train_dl.generator.set_state(st["gen_state"])
+        torch.set_rng_state(st["torch_rng"])
+        if torch.cuda.is_available() and st.get("cuda_rng") is not None:
+            torch.cuda.set_rng_state_all(st["cuda_rng"])
+        np.random.set_state(st["np_rng"])
+        print(f"  resumed after epoch {start_epoch} (best test loss {best_test_loss:.4f})")
+        if st.get("stopped"):
+            start_epoch = 200
+
+    # A few replays record a pick of a hero that is already picked or banned
+    # (about 3 in 100,000 samples). Their target is masked out of the legal
+    # set, so the masked cross-entropy is ~1e9 per row: harmless for the
+    # gradient (softmax minus one-hot, bounded) but it swamps the summed eval
+    # loss and made checkpoint selection and early stopping track 1e9 x the
+    # count of such rows. Rows whose target is not a legal action are dropped
+    # from training and evaluation; selection and stopping use the
+    # cross-entropy over legal-target rows.
+    def _legal(y, mask):
+        return mask.gather(1, y.unsqueeze(1)).squeeze(1) > 0.5
+
+    skipped = {"train": 0, "test": 0}
+    for epoch in range(start_epoch, 200):
         model.train()
         train_loss = 0
         train_correct = 0
         train_total = 0
         for X, y, mask in train_dl:
             X, y, mask = X.to(device), y.to(device), mask.to(device)
+            ok = _legal(y, mask)
+            if not bool(ok.all()):
+                skipped["train"] += int((~ok).sum())
+                X, y, mask = X[ok], y[ok], mask[ok]
+                if len(y) == 0:
+                    continue
             logits = model(X, mask)
             loss = criterion(logits, y)
             optimizer.zero_grad()
@@ -210,6 +328,12 @@ def train_single_model(
         with torch.no_grad():
             for X, y, mask in test_dl:
                 X, y, mask = X.to(device), y.to(device), mask.to(device)
+                ok = _legal(y, mask)
+                if not bool(ok.all()):
+                    skipped["test"] += int((~ok).sum())
+                    X, y, mask = X[ok], y[ok], mask[ok]
+                    if len(y) == 0:
+                        continue
                 logits = model(X, mask)
                 loss = criterion(logits, y)
                 test_loss += loss.item() * len(y)
@@ -223,11 +347,13 @@ def train_single_model(
         test_top5_acc = test_top5 / test_total * 100
         avg_test_loss = test_loss / test_total
 
-        if (epoch + 1) % 10 == 0 or epoch == 0:
-            print(f"  Epoch {epoch+1:3d}: train_acc={train_acc:.1f}% "
-                  f"test_acc={test_acc:.1f}% test_top5={test_top5_acc:.1f}% "
-                  f"test_loss={avg_test_loss:.4f}")
+        print(f"  Epoch {epoch+1:3d}: train_acc={train_acc:.1f}% "
+              f"test_acc(top1)={test_acc:.2f}% test_top5={test_top5_acc:.1f}% "
+              f"test_loss={avg_test_loss:.5f} (legal-target rows; skipped "
+              f"train {skipped['train']} test {skipped['test']})", flush=True)
+        skipped = {"train": 0, "test": 0}
 
+        stop = False
         if avg_test_loss < best_test_loss:
             best_test_loss = avg_test_loss
             patience_counter = 0
@@ -236,7 +362,19 @@ def train_single_model(
             patience_counter += 1
             if patience_counter >= patience:
                 print(f"  Early stopping at epoch {epoch+1}")
-                break
+                stop = True
+        if resume_path:
+            tmp = resume_path + ".tmp"
+            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                        "best_test_loss": best_test_loss, "patience_counter": patience_counter,
+                        "epoch": epoch, "gen_state": train_dl.generator.get_state(),
+                        "torch_rng": torch.get_rng_state(),
+                        "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+                        "np_rng": np.random.get_state(), "stopped": stop,
+                        "loss_kind": "legal"}, tmp)
+            os.replace(tmp, resume_path)
+        if stop:
+            break
 
     # Export to ONNX (on CPU to avoid device mismatch)
     model.load_state_dict(torch.load(pt_path, weights_only=True, map_location="cpu"))

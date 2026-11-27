@@ -1,0 +1,247 @@
+[
+  {
+    "alpha": 0.1,
+    "seed_results": [
+      {
+        "healer": 99.9,
+        "frontline": 99.3,
+        "ranged": 99.8,
+        "degen": 0.2,
+        "seed": 0
+      },
+      {
+        "healer": 99.4,
+        "frontline": 99.2,
+        "ranged": 99.6,
+        "degen": 0.8,
+        "seed": 1
+      },
+      {
+        "healer": 99.6,
+        "frontline": 99.5,
+        "ranged": 99.5,
+        "degen": 0.7000000000000001,
+        "seed": 2
+      },
+      {
+        "healer": 99.6,
+        "frontline": 99.3,
+        "ranged": 99.6,
+        "degen": 0.6,
+        "seed": 3
+      },
+      {
+        "healer": 99.6,
+        "frontline": 99.4,
+        "ranged": 99.7,
+        "degen": 0.5,
+        "seed": 4
+      }
+    ],
+    "total_drafts": 5000,
+    "healer_rate": 99.62,
+    "healer_std": 0.16000000000000084,
+    "frontline_rate": 99.34,
+    "frontline_std": 0.10198039027185603,
+    "ranged_rate": 99.64,
+    "ranged_std": 0.10198039027185603,
+    "degen_rate": 0.56,
+    "degen_std": 0.20591260281974003
+  },
+  {
+    "alpha": 0.5,
+    "seed_results": [
+      {
+        "healer": 100.0,
+        "frontline": 99.1,
+        "ranged": 99.1,
+        "degen": 5.4,
+        "seed": 0
+      },
+      {
+        "healer": 99.7,
+        "frontline": 99.3,
+        "ranged": 99.1,
+        "degen": 3.2,
+        "seed": 1
+      },
+      {
+        "healer": 99.8,
+        "frontline": 99.3,
+        "ranged": 99.3,
+        "degen": 3.8,
+        "seed": 2
+      },
+      {
+        "healer": 99.9,
+        "frontline": 99.4,
+        "ranged": 99.3,
+        "degen": 3.3000000000000003,
+        "seed": 3
+      },
+      {
+        "healer": 99.8,
+        "frontline": 99.3,
+        "ranged": 99.5,
+        "degen": 3.5000000000000004,
+        "seed": 4
+      }
+    ],
+    "total_drafts": 5000,
+    "healer_rate": 99.84,
+    "healer_std": 0.10198039027185603,
+    "frontline_rate": 99.28,
+    "frontline_std": 0.09797958971133025,
+    "ranged_rate": 99.26,
+    "ranged_std": 0.14966629547095978,
+    "degen_rate": 3.8400000000000007,
+    "degen_std": 0.8064738061462381
+  },
+  {
+    "alpha": 1.0,
+    "seed_results": [
+      {
+        "healer": 100.0,
+        "frontline": 99.4,
+        "ranged": 99.8,
+        "degen": 4.3,
+        "seed": 0
+      },
+      {
+        "healer": 100.0,
+        "frontline": 99.6,
+        "ranged": 99.7,
+        "degen": 3.2,
+        "seed": 1
+      },
+      {
+        "healer": 100.0,
+        "frontline": 99.7,
+        "ranged": 99.4,
+        "degen": 3.5999999999999996,
+        "seed": 2
+      },
+      {
+        "healer": 99.9,
+        "frontline": 99.6,
+        "ranged": 99.4,
+        "degen": 2.3,
+        "seed": 3
+      },
+      {
+        "healer": 99.7,
+        "frontline": 99.5,
+        "ranged": 99.2,
+        "degen": 3.6999999999999997,
+        "seed": 4
+      }
+    ],
+    "total_drafts": 5000,
+    "healer_rate": 99.91999999999999,
+    "healer_std": 0.11661903789690474,
+    "frontline_rate": 99.55999999999999,
+    "frontline_std": 0.10198039027185381,
+    "ranged_rate": 99.49999999999999,
+    "ranged_std": 0.21908902300206437,
+    "degen_rate": 3.4199999999999995,
+    "degen_std": 0.6615134163416491
+  },
+  {
+    "alpha": 2.0,
+    "seed_results": [
+      {
+        "healer": 99.5,
+        "frontline": 99.5,
+        "ranged": 99.6,
+        "degen": 3.0,
+        "seed": 0
+      },
+      {
+        "healer": 99.6,
+        "frontline": 99.6,
+        "ranged": 99.5,
+        "degen": 2.4,
+        "seed": 1
+      },
+      {
+        "healer": 99.8,
+        "frontline": 100.0,
+        "ranged": 99.3,
+        "degen": 2.7,
+        "seed": 2
+      },
+      {
+        "healer": 99.9,
+        "frontline": 99.8,
+        "ranged": 99.3,
+        "degen": 1.6,
+        "seed": 3
+      },
+      {
+        "healer": 99.7,
+        "frontline": 99.7,
+        "ranged": 99.2,
+        "degen": 2.4,
+        "seed": 4
+      }
+    ],
+    "total_drafts": 5000,
+    "healer_rate": 99.69999999999999,
+    "healer_std": 0.14142135623731153,
+    "frontline_rate": 99.72,
+    "frontline_std": 0.172046505340853,
+    "ranged_rate": 99.38,
+    "ranged_std": 0.1469693845669889,
+    "degen_rate": 2.4200000000000004,
+    "degen_std": 0.466476151587624
+  },
+  {
+    "alpha": 5.0,
+    "seed_results": [
+      {
+        "healer": 99.1,
+        "frontline": 99.5,
+        "ranged": 99.6,
+        "degen": 2.9000000000000004,
+        "seed": 0
+      },
+      {
+        "healer": 99.7,
+        "frontline": 99.4,
+        "ranged": 99.6,
+        "degen": 1.4000000000000001,
+        "seed": 1
+      },
+      {
+        "healer": 99.6,
+        "frontline": 99.9,
+        "ranged": 99.6,
+        "degen": 1.5,
+        "seed": 2
+      },
+      {
+        "healer": 99.4,
+        "frontline": 99.4,
+        "ranged": 99.6,
+        "degen": 2.1,
+        "seed": 3
+      },
+      {
+        "healer": 99.2,
+        "frontline": 99.8,
+        "ranged": 99.4,
+        "degen": 2.6,
+        "seed": 4
+      }
+    ],
+    "total_drafts": 5000,
+    "healer_rate": 99.39999999999999,
+    "healer_std": 0.22803508501982833,
+    "frontline_rate": 99.60000000000001,
+    "frontline_std": 0.20976176963402923,
+    "ranged_rate": 99.55999999999999,
+    "ranged_std": 0.07999999999999545,
+    "degen_rate": 2.1,
+    "degen_std": 0.5899152481501051
+  }
+]

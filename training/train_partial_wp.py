@@ -11,6 +11,7 @@ Usage:
     set -a && source .env && set +a
     python training/train_partial_wp.py
 """
+import json
 import os
 import sys
 import time
@@ -181,16 +182,68 @@ def train():
     print("\n[1/4] Loading replay data...")
     replays = load_replay_data()
     print(f"  Loaded {len(replays)} replays")
+    max_replays = int(os.environ.get("PARTIAL_WP_MAX_REPLAYS", "0"))
+    if max_replays and len(replays) > max_replays:
+        replays = replays[-max_replays:]  # most recent (ids ascending)
+        print(f"  Capped to most recent {len(replays):,} replays")
 
-    # Load stats cache
-    print("\n[2/4] Loading stats cache...")
-    stats = StatsCache()
-    print("  Stats cache loaded")
+    # Load stats cache. With PARTIAL_WP_OOF_STATS (a path pattern with {k})
+    # and PARTIAL_WP_OOF_FOLDS set, each replay's features come from the
+    # stats that exclude its own fold (replay_id % folds), so no row's
+    # features contain its own outcome. Unset: one StatsCache for all rows.
+    oof_pattern = os.environ.get("PARTIAL_WP_OOF_STATS")
+    oof_folds = int(os.environ.get("PARTIAL_WP_OOF_FOLDS", "0"))
+    # Production (refresh.py) options, all unset for research runs:
+    #   PARTIAL_WP_OOF_COMPS   per-fold composition tables ({k} pattern)
+    #   PARTIAL_WP_SPLIT_JSON  split.json of the stats phase: its post_cut_ids
+    #                          are the chronological test window, featurized
+    #                          with PARTIAL_WP_TEST_STATS / _TEST_COMPS (train
+    #                          era only) and only scored; the epoch is chosen
+    #                          on a 15% replay split of the train era
+    #   PARTIAL_WP_FIXED_EPOCHS N  refit: train on every replay for exactly N
+    #                          epochs, no selection; with
+    #                          PARTIAL_WP_SANITY_SPLIT_JSON, report accuracy on
+    #                          that split's post_cut_ids (in sample: a sanity check)
+    comp_pattern = os.environ.get("PARTIAL_WP_OOF_COMPS")
+    fixed_epochs = int(os.environ.get("PARTIAL_WP_FIXED_EPOCHS", "0"))
+    sanity_post = (set(json.load(open(os.environ["PARTIAL_WP_SANITY_SPLIT_JSON"]))["post_cut_ids"])
+                   if os.environ.get("PARTIAL_WP_SANITY_SPLIT_JSON") else None)
+    split_json = os.environ.get("PARTIAL_WP_SPLIT_JSON")
+    post = set(json.load(open(split_json))["post_cut_ids"]) if split_json else set()
 
-    # Extract partial states
+    def extract(rows, stats):
+        # extract_partial_states numbers replays by position in `rows`; the split
+        # and refit modes need real replay ids (positions repeat across fold parts)
+        f, s, lab, idx = extract_partial_states(rows, stats)
+        if split_json or fixed_epochs:
+            idx = np.array([rows[i]["replay_id"] for i in idx], dtype=np.int64)
+        return f, s, lab, idx
     print(f"\n[3/4] Extracting partial draft states (feature dim = {TOTAL_FEATURE_DIM})...")
     t0 = time.time()
-    features, steps, labels, replay_ids = extract_partial_states(replays, stats)
+    if oof_pattern and oof_folds:
+        print(f"  out-of-fold stats: {oof_folds} folds ({oof_pattern})")
+        parts = []
+        for k in range(oof_folds):
+            fold = [r for r in replays if r["replay_id"] % oof_folds == k
+                    and r["replay_id"] not in post]
+            stats = StatsCache.__new__(StatsCache)
+            stats._load_frozen(oof_pattern.format(k=k))
+            stats._load_compositions(comp_pattern.format(k=k) if comp_pattern else None)
+            parts.append(extract(fold, stats))
+        if split_json:
+            test_reps = [r for r in replays if r["replay_id"] in post]
+            stats = StatsCache.__new__(StatsCache)
+            stats._load_frozen(os.environ["PARTIAL_WP_TEST_STATS"])
+            stats._load_compositions(os.environ["PARTIAL_WP_TEST_COMPS"])
+            parts.append(extract(test_reps, stats))
+            print(f"  test window: {len(test_reps):,} replays (train-era stats)")
+        features, steps, labels, replay_ids = (
+            np.concatenate([p[i] for p in parts]) for i in range(4))
+    else:
+        print("\n[2/4] Loading stats cache...")
+        stats = StatsCache()
+        print("  Stats cache loaded")
+        features, steps, labels, replay_ids = extract_partial_states(replays, stats)
     print(f"  Extraction took {time.time() - t0:.1f}s")
     print(f"  Total samples: {len(labels):,}")
     print(f"  Features shape: {features.shape}")
@@ -206,14 +259,25 @@ def train():
     print("\n[4/4] Training...")
     rng = np.random.RandomState(42)
     unique_replays = np.unique(replay_ids)
+    if fixed_epochs:
+        test_replays, val_replays = set(), set()
+    elif split_json:
+        is_post = np.array([int(r) in post for r in unique_replays])
+        test_replays = set(unique_replays[is_post].tolist())
+        era = rng.permutation(unique_replays[~is_post])
+        val_replays = set(era[:int(len(era) * 0.15)].tolist())
+    else:
+        replay_perm = rng.permutation(unique_replays)
+        test_replays = set(replay_perm[:int(len(unique_replays) * 0.15)].tolist())
+        val_replays = set()
     n_replays = len(unique_replays)
-    replay_perm = rng.permutation(unique_replays)
-    test_replay_count = int(n_replays * 0.15)
-    test_replays = set(replay_perm[:test_replay_count].tolist())
+    test_replay_count = len(test_replays)
 
-    train_mask = np.array([rid not in test_replays for rid in replay_ids])
-    train_idx = np.where(train_mask)[0]
-    test_idx = np.where(~train_mask)[0]
+    in_test = np.array([rid in test_replays for rid in replay_ids])
+    in_val = np.array([rid in val_replays for rid in replay_ids])
+    train_idx = np.where(~in_test & ~in_val)[0]
+    test_idx = np.where(in_test)[0]
+    val_idx = np.where(in_val)[0]
 
     X_train = torch.tensor(features[train_idx])
     S_train = torch.tensor(steps[train_idx])
@@ -228,7 +292,19 @@ def train():
     train_ds = TensorDataset(X_train, S_train, Y_train)
     test_ds = TensorDataset(X_test, S_test, Y_test)
     train_loader = DataLoader(train_ds, batch_size=4096, shuffle=True, num_workers=4, pin_memory=True)
-    test_loader = DataLoader(test_ds, batch_size=4096, shuffle=False, num_workers=4, pin_memory=True)
+    test_loader = (DataLoader(test_ds, batch_size=4096, shuffle=False, num_workers=4, pin_memory=True)
+                   if len(test_ds) else None)
+    # epoch selection: the train-era validation replays when split, else (research
+    # default, unchanged) the test replays
+    if split_json:
+        sel_loader = DataLoader(TensorDataset(torch.tensor(features[val_idx]),
+                                              torch.tensor(steps[val_idx]),
+                                              torch.tensor(labels[val_idx])),
+                                batch_size=4096, shuffle=False, num_workers=4, pin_memory=True)
+        print(f"  Val:   {len(val_idx):,} samples ({len(val_replays)} train-era replays, "
+              "epoch selection)")
+    else:
+        sel_loader = test_loader
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"  Device: {device}")
@@ -237,14 +313,23 @@ def train():
     param_count = sum(p.numel() for p in model.parameters())
     print(f"  Model parameters: {param_count:,}")
 
+    # PARTIAL_WP_TIE_HEROES (JSON list): tie these heroes' one-hot identity
+    # columns to their role peers' mean after every step (shared.tie_hero_columns)
+    tie = json.loads(os.environ.get("PARTIAL_WP_TIE_HEROES") or "[]")
+    if tie:
+        from shared import tie_hero_columns
+        print(f"  identity tied to role mean: {tie}")
+        tie_hero_columns(model.net[0].weight, tie)
+
     criterion = nn.BCELoss()
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-3)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=50)
 
     best_test_acc = 0.0
     best_state = None
+    best_epoch = 0
 
-    for epoch in range(1, 51):
+    for epoch in range(1, (fixed_epochs or 50) + 1):
         # Train
         model.train()
         train_loss = 0.0
@@ -261,6 +346,8 @@ def train():
             loss = criterion(preds, Y_batch)
             loss.backward()
             optimizer.step()
+            if tie:
+                tie_hero_columns(model.net[0].weight, tie)
 
             train_loss += loss.item() * len(Y_batch)
             train_correct += ((preds > 0.5).float() == Y_batch).sum().item()
@@ -268,15 +355,15 @@ def train():
 
         scheduler.step()
 
-        # Evaluate every 5 epochs
-        if epoch % 5 == 0 or epoch == 1:
+        # Evaluate every 5 epochs (refit: no selection)
+        if not fixed_epochs and (epoch % 5 == 0 or epoch == 1):
             model.eval()
             test_loss = 0.0
             test_correct = 0
             test_total = 0
 
             with torch.no_grad():
-                for X_batch, S_batch, Y_batch in test_loader:
+                for X_batch, S_batch, Y_batch in sel_loader:
                     X_batch = X_batch.to(device)
                     S_batch = S_batch.to(device)
                     Y_batch = Y_batch.to(device)
@@ -293,11 +380,13 @@ def train():
             lr = optimizer.param_groups[0]["lr"]
             print(f"  Epoch {epoch:3d} | "
                   f"Train loss={train_loss/train_total:.4f} acc={train_acc:.4f} | "
-                  f"Test loss={test_loss/test_total:.4f} acc={test_acc:.4f} | "
+                  f"{'Val' if split_json else 'Test'} loss={test_loss/test_total:.4f} "
+                  f"acc={test_acc:.4f} | "
                   f"lr={lr:.6f}")
 
             if test_acc > best_test_acc:
                 best_test_acc = test_acc
+                best_epoch = epoch
                 best_state = {k: v.cpu().clone() for k, v in model.state_dict().items()}
 
     # Restore best model
@@ -306,44 +395,66 @@ def train():
         model = model.to(device)
     print(f"\n  Best test accuracy: {best_test_acc:.4f}")
 
-    # ── Per-step accuracy breakdown ──
-    print("\n" + "=" * 60)
-    print("Per-step accuracy breakdown (test set)")
-    print("=" * 60)
+    # Refit sanity (fixed epochs): finite outputs and accuracy on the given
+    # test-window replays, which the refit trained on (in sample)
+    overall_acc = None
+    sanity = {}
+    if fixed_epochs:
+        model.eval()
+        idx = (np.where(np.array([int(r) in sanity_post for r in replay_ids]))[0]
+               if sanity_post else np.arange(min(len(labels), 200_000)))
+        out = []
+        with torch.no_grad():
+            for i in range(0, len(idx), 8192):
+                j = idx[i:i + 8192]
+                out.append(model(torch.tensor(features[j]).to(device),
+                                 torch.tensor(steps[j]).to(device)).cpu().numpy())
+        p_s = np.concatenate(out) if out else np.zeros(0)
+        sanity = {"sanity_test_acc": float(((p_s > 0.5) == (labels[idx] > 0.5)).mean()) if len(idx) else None,
+                  "sanity_rows": int(len(idx)), "finite": bool(np.isfinite(p_s).all())}
+        print(f"  refit sanity: {sanity}")
 
-    model.eval()
-    all_preds = []
-    all_labels = []
-    all_steps = []
+    if test_loader is not None:
+        # ── Per-step accuracy breakdown ──
+        print("\n" + "=" * 60)
+        print("Per-step accuracy breakdown (test set)")
+        print("=" * 60)
 
-    with torch.no_grad():
-        for X_batch, S_batch, Y_batch in test_loader:
-            X_batch = X_batch.to(device)
-            S_batch = S_batch.to(device)
-            preds = model(X_batch, S_batch)
-            all_preds.append(preds.cpu().numpy())
-            all_labels.append(Y_batch.cpu().numpy())
-            all_steps.append(S_batch.cpu().numpy())
+        model.eval()
+        all_preds = []
+        all_labels = []
+        all_steps = []
 
-    all_preds = np.concatenate(all_preds)
-    all_labels = np.concatenate(all_labels)
-    all_steps = np.concatenate(all_steps)
+        with torch.no_grad():
+            for X_batch, S_batch, Y_batch in test_loader:
+                X_batch = X_batch.to(device)
+                S_batch = S_batch.to(device)
+                preds = model(X_batch, S_batch)
+                all_preds.append(preds.cpu().numpy())
+                all_labels.append(Y_batch.cpu().numpy())
+                all_steps.append(S_batch.cpu().numpy())
 
-    overall_acc = ((all_preds > 0.5) == all_labels).mean()
-    print(f"\n  Overall test accuracy: {overall_acc:.4f}")
-    print(f"\n  {'Step':>6} {'Count':>8} {'Accuracy':>10} {'Avg Pred':>10} {'Avg |Pred-0.5|':>16}")
-    print(f"  {'-'*6} {'-'*8} {'-'*10} {'-'*10} {'-'*16}")
+        all_preds = np.concatenate(all_preds)
+        all_labels = np.concatenate(all_labels)
+        all_steps = np.concatenate(all_steps)
 
-    for step in sorted(np.unique(all_steps)):
-        mask = all_steps == step
-        count = mask.sum()
-        acc = ((all_preds[mask] > 0.5) == all_labels[mask]).mean()
-        avg_pred = all_preds[mask].mean()
-        avg_confidence = np.abs(all_preds[mask] - 0.5).mean()
-        print(f"  {int(step):6d} {count:8d} {acc:10.4f} {avg_pred:10.4f} {avg_confidence:16.4f}")
+        overall_acc = ((all_preds > 0.5) == all_labels).mean()
+        print(f"\n  Overall test accuracy: {overall_acc:.4f}")
+        print(f"\n  {'Step':>6} {'Count':>8} {'Accuracy':>10} {'Avg Pred':>10} {'Avg |Pred-0.5|':>16}")
+        print(f"  {'-'*6} {'-'*8} {'-'*10} {'-'*10} {'-'*16}")
+
+        for step in sorted(np.unique(all_steps)):
+            mask = all_steps == step
+            count = mask.sum()
+            acc = ((all_preds[mask] > 0.5) == all_labels[mask]).mean()
+            avg_pred = all_preds[mask].mean()
+            avg_confidence = np.abs(all_preds[mask] - 0.5).mean()
+            print(f"  {int(step):6d} {count:8d} {acc:10.4f} {avg_pred:10.4f} {avg_confidence:16.4f}")
 
     # Save model
-    save_path = os.path.join(os.path.dirname(__file__), "partial_wp.pt")
+    save_path = os.environ.get(
+        "PARTIAL_WP_OUT",
+        os.path.join(os.path.dirname(__file__), "partial_wp.pt"))
     torch.save({
         "model_state_dict": model.cpu().state_dict(),
         "input_dim": TOTAL_FEATURE_DIM,
@@ -351,6 +462,11 @@ def train():
         "hidden": [256, 128],
         "best_test_acc": best_test_acc,
         "wp_groups": WP_GROUPS,
+        # split mode: the epoch was chosen on validation (best_val_acc); test_acc
+        # is the chosen model on the chronological test window
+        **({"best_val_acc": best_test_acc, "test_acc": float(overall_acc),
+            "best_epoch": best_epoch} if split_json and not fixed_epochs else {}),
+        **({"refit_epochs": fixed_epochs, **sanity} if fixed_epochs else {}),
     }, save_path)
     print(f"\n  Model saved to {save_path}")
     print(f"  File size: {os.path.getsize(save_path) / 1024:.1f} KB")

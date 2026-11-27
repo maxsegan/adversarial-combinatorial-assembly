@@ -1,0 +1,63 @@
+{
+  "strategy": "CQL a=0.5",
+  "slug": "cql_a0.5",
+  "seeds": 5,
+  "drafts_per_seed": 1000,
+  "metrics": {
+    "healer_rate": 99.8,
+    "degen_rate": 3.8,
+    "counter": 0.01,
+    "synergy": -0.11,
+    "distinct_heroes": 77,
+    "entropy": 4.8,
+    "top10_concentration": 63.7,
+    "gd_similarity": 62.6,
+    "map_adapt": {
+      "Braxis Holdout": {
+        "map_rate": 30.1,
+        "other_rate": 46.6,
+        "delta": -16.4
+      },
+      "Battlefield of Eternity": {
+        "map_rate": 73.0,
+        "other_rate": 75.8,
+        "delta": -2.8
+      },
+      "Cursed Hollow": {
+        "map_rate": 40.6,
+        "other_rate": 18.6,
+        "delta": 21.9
+      }
+    }
+  },
+  "seed_metrics": [
+    {
+      "degen": 5.4,
+      "counter": 0.005856416666666754,
+      "synergy": -0.13648899999999975
+    },
+    {
+      "degen": 3.2,
+      "counter": 0.022168616666666772,
+      "synergy": -0.1096999999999998
+    },
+    {
+      "degen": 3.8,
+      "counter": 0.0157923166666668,
+      "synergy": -0.08113499999999982
+    },
+    {
+      "degen": 3.3000000000000003,
+      "counter": -0.01771441666666653,
+      "synergy": -0.10825299999999981
+    },
+    {
+      "degen": 3.5000000000000004,
+      "counter": 0.010289866666666753,
+      "synergy": -0.09468499999999992
+    }
+  ],
+  "degen_std": 0.8064738061462381,
+  "counter_std": 0.013637721087319202,
+  "synergy_std": 0.018409936725583786
+}
